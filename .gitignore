@@ -16,3 +16,5 @@ model/_hf/
 
 # local temp
 sample-images/onnx-verification.json
+.vercel
+.env*
