@@ -1,0 +1,231 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6a3a">
+  <meta name="description" content="Detect crop weeds from a phone photo. Runs on-device for farmers in Chamarajanagar and Mysore.">
+  <title>Smart AI Weed Detector</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="leaf leaf-a"></span>
+    <span class="leaf leaf-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 13c-3.5 0-6.5-2.5-7.5-6.5C8.5 6 11.5 8.5 12 13Z"/><path d="M12 10c2.8 0 5.2-2 6-5.2-3.2-.4-5.6 1.6-6 5.2Z"/><path d="M7 22h10"/></svg>
+      </div>
+      <div>
+        <p class="brand-name" data-i18n="appName">Smart AI Weed Detector</p>
+        <p class="brand-tag" data-i18n="tagline">For Chamarajanagar & Mysore farmers</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="langToggle" class="chip chip-lang" type="button" aria-label="Switch language">
+        <span class="lang-active" id="langLabel">English</span>
+        <span class="lang-alt">/ ಕನ್ನಡ</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notice notice-safety" role="note">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <p data-i18n="safetyBanner">This tool helps you spot weeds in a photo. It can make mistakes. <strong>Always check your field yourself before taking any action.</strong> No herbicide or chemical advice is given.</p>
+    </section>
+
+    <section class="card detector" aria-labelledby="detector-title">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow" data-i18n="step1">Step 1</p>
+          <h1 id="detector-title" data-i18n="detectorTitle">Scan a plant photo</h1>
+          <p class="sub" data-i18n="detectorSub">Take a clear photo close to the plant. Good light gives better results.</p>
+        </div>
+        <div id="modelStatus" class="status-pill" data-state="loading">
+          <span class="dot"></span>
+          <span id="modelStatusText" data-i18n="modelLoading">Loading AI model…</span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="view-panel">
+          <div class="viewport" id="viewport">
+            <video id="video" autoplay playsinline muted></video>
+            <img id="photo" alt="Selected field photo" />
+            <canvas id="overlay"></canvas>
+            <div id="placeholder" class="placeholder">
+              <div class="placeholder-inner">
+                <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-4.8-4.8a1 1 0 0 0-1.4 0L5 21"/></svg>
+                <p data-i18n="placeholderTitle">A photo will appear here</p>
+                <p class="muted" data-i18n="placeholderSub">Use the camera or upload a photo from your gallery</p>
+              </div>
+            </div>
+            <div id="loadingOverlay" class="loading-overlay" hidden>
+              <div class="spinner"></div>
+              <p id="loadingText" data-i18n="analyzing">Analyzing photo…</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button id="btnCamera" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span data-i18n="openCamera">Open camera</span>
+            </button>
+            <button id="btnCapture" class="btn btn-accent" type="button" hidden>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="capture">Capture photo</span>
+            </button>
+            <button id="btnStop" class="btn btn-ghost" type="button" hidden>
+              <span data-i18n="stopCamera">Stop camera</span>
+            </button>
+            <label class="btn btn-secondary upload-label" for="fileInput">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              <span data-i18n="uploadPhoto">Upload photo</span>
+            </label>
+            <input id="fileInput" type="file" accept="image/*" hidden>
+          </div>
+
+          <p id="cameraHelp" class="help-text" data-i18n="cameraHelp">Camera needs HTTPS and your permission. If it doesn't open, use "Upload photo".</p>
+          <p id="errorBox" class="error-box" role="alert" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-summary">
+            <div class="stat">
+              <p class="stat-label" data-i18n="weedsFound">Weeds found</p>
+              <p class="stat-value weed" id="weedCount">0</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label" data-i18n="cropsFound">Crops found</p>
+              <p class="stat-value crop" id="cropCount">0</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label" data-i18n="avgConfidence">Avg. confidence</p>
+              <p class="stat-value muted-val" id="avgConf">-</p>
+            </div>
+          </div>
+
+          <div id="verdict" class="verdict" data-kind="neutral">
+            <p id="verdictText" data-i18n="verdictIdle">Upload or capture a photo to start.</p>
+          </div>
+
+          <div class="control">
+            <div class="control-row">
+              <label for="confSlider" data-i18n="confLabel">Confidence threshold</label>
+              <span id="confValue" class="conf-value">35%</span>
+            </div>
+            <input id="confSlider" type="range" min="10" max="90" value="35" step="5">
+            <p class="control-hint" data-i18n="confHint">Lower shows more detections (may include mistakes). Higher shows only confident ones.</p>
+          </div>
+
+          <div class="detections-block">
+            <h2 class="block-title" data-i18n="detectionsTitle">Detections</h2>
+            <ul id="detectionList" class="detection-list" aria-live="polite">
+              <li class="empty" data-i18n="noDetectionsYet">No detections yet.</li>
+            </ul>
+          </div>
+
+          <div class="result-actions">
+            <button id="btnSave" class="btn btn-secondary btn-small" type="button" disabled>
+              <span data-i18n="saveResult">Save to history</span>
+            </button>
+            <button id="btnRetake" class="btn btn-ghost btn-small" type="button">
+              <span data-i18n="retake">Clear / retake</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="map-title">
+      <div class="card-head row">
+        <div>
+          <p class="eyebrow" data-i18n="step2">Step 2</p>
+          <h2 id="map-title" data-i18n="mapTitle">Field map</h2>
+          <p class="sub" data-i18n="mapSub">Mark each section of your field. Tap a section, then scan a photo for it. Colours show weed level.</p>
+        </div>
+        <div class="map-controls">
+          <label class="inline-label"><span data-i18n="rows">Rows</span>
+            <select id="mapRows"><option>2</option><option selected>3</option><option>4</option></select>
+          </label>
+          <label class="inline-label"><span data-i18n="cols">Cols</span>
+            <select id="mapCols"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <span class="legend-item"><i class="swatch sw-none"></i><span data-i18n="legendNone">Not scanned</span></span>
+        <span class="legend-item"><i class="swatch sw-clear"></i><span data-i18n="legendClear">No weeds</span></span>
+        <span class="legend-item"><i class="swatch sw-low"></i><span data-i18n="legendLow">1-2 weeds</span></span>
+        <span class="legend-item"><i class="swatch sw-med"></i><span data-i18n="legendMed">3-5 weeds</span></span>
+        <span class="legend-item"><i class="swatch sw-high"></i><span data-i18n="legendHigh">6+ weeds</span></span>
+      </div>
+
+      <div class="map-wrap">
+        <div id="fieldMap" class="field-map" role="grid" aria-label="Field sections"></div>
+        <div class="map-side">
+          <p class="map-selected"><span data-i18n="selectedSection">Selected section:</span> <strong id="selectedSectionLabel">1</strong></p>
+          <button id="btnApplyToSection" class="btn btn-primary btn-small" type="button" disabled>
+            <span data-i18n="applyToSection">Apply current result to section</span>
+          </button>
+          <button id="btnClearMap" class="btn btn-ghost btn-small" type="button">
+            <span data-i18n="clearMap">Clear map</span>
+          </button>
+          <p class="muted small" data-i18n="mapNote">Map is saved on this device.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="history-title">
+      <div class="card-head row">
+        <div>
+          <p class="eyebrow" data-i18n="step3">Step 3</p>
+          <h2 id="history-title" data-i18n="historyTitle">Scan history</h2>
+          <p class="sub" data-i18n="historySub">Saved on this device only. Useful to track a field over time.</p>
+        </div>
+        <button id="btnClearHistory" class="btn btn-ghost btn-small" type="button">
+          <span data-i18n="clearHistory">Clear history</span>
+        </button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty" data-i18n="noHistory">No saved scans yet.</p>
+      </div>
+    </section>
+
+    <section class="card card-about" aria-labelledby="about-title">
+      <h2 id="about-title" data-i18n="aboutTitle">How it works & limits</h2>
+      <div class="about-grid">
+        <div class="about-item">
+          <h3 data-i18n="aboutHowTitle">On your device</h3>
+          <p data-i18n="aboutHowBody">The photo is analyzed in your browser using an AI model (YOLOv8n). Your photo is not uploaded to a server by this app.</p>
+        </div>
+        <div class="about-item">
+          <h3 data-i18n="aboutLimitsTitle">Limitations</h3>
+          <p data-i18n="aboutLimitsBody">The model was trained on a small dataset (about 400 images). It may miss weeds or confuse crops and weeds, especially in different crops, growth stages, light, or camera angles. A "not sure" result means you should retake a closer, clearer photo.</p>
+        </div>
+        <div class="about-item">
+          <h3 data-i18n="aboutSafetyTitle">Safety</h3>
+          <p data-i18n="aboutSafetyBody">Results are for guidance only. Always confirm in the field. This app does not recommend herbicides or chemicals. For treatment decisions, consult your local agriculture officer / KVK.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="footerModel">Model:</span> <a href="https://huggingface.co/Skriller0208/Crop-Weed-Classifier" target="_blank" rel="noopener">Skriller0208/Crop-Weed-Classifier</a> (YOLOv8n, AGPL-3.0).</p>
+    <p data-i18n="footerCredit">Built for farmers in Chamarajanagar & Mysore. Runs on-device — no paid API.</p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

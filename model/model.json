@@ -1,0 +1,12 @@
+{
+  "name": "Crop-Weed-Classifier (YOLOv8n)",
+  "source": "https://huggingface.co/Skriller0208/Crop-Weed-Classifier",
+  "file": "best.onnx",
+  "inputSize": 640,
+  "classes": [
+    "Crop",
+    "Weed"
+  ],
+  "license": "AGPL-3.0",
+  "notes": "Replace model/best.onnx with any YOLOv8 ONNX model (same [1,3,640,640] input, [1,6,8400] output) and update classes if needed."
+}

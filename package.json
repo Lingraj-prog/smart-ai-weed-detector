@@ -1,0 +1,11 @@
+﻿{
+  "name": "smart-ai-weed-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "On-device weed detection for farmers (Chamarajanagar & Mysore).",
+  "scripts": {
+    "serve": "npx --yes http-server -p 8080 -c-1 .",
+    "export-model": "python scripts/export_onnx.py",
+    "verify": "python scripts/verify_onnx.py"
+  }
+}

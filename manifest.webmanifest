@@ -1,0 +1,17 @@
+﻿{
+  "name": "Smart AI Weed Detector",
+  "short_name": "Weed Detector",
+  "description": "Detect crop weeds from a photo. Runs on your device.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#1f6a3a",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

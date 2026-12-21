@@ -1,0 +1,19 @@
+﻿# build artifacts / local
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# keep model weights out of git (built by CI / export script)
+model/best.onnx
+model/best.pt
+model/_hf/
+
+# local temp
+sample-images/onnx-verification.json
