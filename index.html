@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#1f6a3a">
   <meta name="description" content="Detect crop weeds from a phone photo. Runs on-device for farmers in Chamarajanagar and Mysore.">
   <title>Smart AI Weed Detector</title>
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,30 +19,77 @@
   </div>
 
   <header class="site-header">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 13c-3.5 0-6.5-2.5-7.5-6.5C8.5 6 11.5 8.5 12 13Z"/><path d="M12 10c2.8 0 5.2-2 6-5.2-3.2-.4-5.6 1.6-6 5.2Z"/><path d="M7 22h10"/></svg>
-      </div>
-      <div>
-        <p class="brand-name" data-i18n="appName">Smart AI Weed Detector</p>
-        <p class="brand-tag" data-i18n="tagline">For Chamarajanagar & Mysore farmers</p>
-      </div>
-    </div>
-    <div class="header-actions">
-      <button id="langToggle" class="chip chip-lang" type="button" aria-label="Switch language">
-        <span class="lang-active" id="langLabel">English</span>
-        <span class="lang-alt">/ ಕನ್ನಡ</span>
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Smart AI Weed Detector home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 13c-3.5 0-6.5-2.5-7.5-6.5C8.5 6 11.5 8.5 12 13Z"/><path d="M12 10c2.8 0 5.2-2 6-5.2-3.2-.4-5.6 1.6-6 5.2Z"/><path d="M7 22h10"/></svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-name" data-i18n="appName">Smart AI Weed Detector</p>
+          <p class="brand-tag" data-i18n="tagline">For Chamarajanagar & Mysore farmers</p>
+        </div>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
       </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#home" data-i18n="navHome">Home</a>
+        <a class="nav-link" href="#detect" data-i18n="navDetect">Detect</a>
+        <a class="nav-link" href="#about" data-i18n="navAbout">About Project</a>
+        <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="chip chip-lang" type="button" aria-label="Switch language">
+          <span class="lang-active" id="langLabel">English</span>
+          <span class="lang-alt">/ ?????</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">On-device AI for farmers</p>
+        <h1 id="hero-title" class="hero-title" data-i18n="heroTitle">Find weeds in your field with a phone photo</h1>
+        <p class="hero-sub" data-i18n="heroSub">Built for farmers in Chamarajanagar and Mysore. Take a photo, see where weeds are, and check your field with confidence. Runs in your browser ? no paid API.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#detect" data-i18n="heroCta">Start detection</a>
+          <a class="btn btn-secondary" href="#about" data-i18n="heroCta2">How it works</a>
+        </div>
+        <div class="hero-points">
+          <span class="hero-point" data-i18n="heroPoint1">Free to use</span>
+          <span class="hero-point" data-i18n="heroPoint2">Works on phone</span>
+          <span class="hero-point" data-i18n="heroPoint3">English & Kannada</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card-mock">
+          <div class="mock-top"><span class="mock-dot"></span><span data-i18n="mockLabel">Photo scan</span></div>
+          <div class="mock-frame">
+            <div class="mock-box mock-box-weed"><span>Weed 86%</span></div>
+            <div class="mock-box mock-box-crop"><span>Crop 92%</span></div>
+            <div class="mock-plant mock-plant-a"></div>
+            <div class="mock-plant mock-plant-b"></div>
+            <div class="mock-ground"></div>
+          </div>
+          <div class="mock-stats">
+            <div><span class="mock-num weed">2</span><span data-i18n="weedsFound">Weeds found</span></div>
+            <div><span class="mock-num crop">1</span><span data-i18n="cropsFound">Crops found</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="notice notice-safety" role="note">
       <span class="notice-icon" aria-hidden="true">!</span>
       <p data-i18n="safetyBanner">This tool helps you spot weeds in a photo. It can make mistakes. <strong>Always check your field yourself before taking any action.</strong> No herbicide or chemical advice is given.</p>
     </section>
 
-    <section class="card detector" aria-labelledby="detector-title">
+    <section id="detect" class="card detector" aria-labelledby="detector-title">
       <div class="card-head">
         <div>
           <p class="eyebrow" data-i18n="step1">Step 1</p>
@@ -218,11 +264,36 @@
         </div>
       </div>
     </section>
+    <section id="contact" class="card card-contact" aria-labelledby="contact-title">
+      <div class="card-head">
+        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Get in touch</h2>
+        <p class="sub" data-i18n="contactSub">Have feedback, field photos to test, or want to improve this project for local farmers? Reach out.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h3 data-i18n="contactProjectTitle">Project</h3>
+          <p>Smart AI Weed Detector</p>
+          <p class="muted" data-i18n="contactProjectArea">Chamarajanagar &amp; Mysore, Karnataka</p>
+        </div>
+        <div class="contact-item">
+          <h3 data-i18n="contactGithubTitle">GitHub</h3>
+          <p><a href="https://github.com/Lingraj-prog/smart-ai-weed-detector" target="_blank" rel="noopener">github.com/Lingraj-prog/smart-ai-weed-detector</a></p>
+          <p class="muted" data-i18n="contactGithubSub">Report issues or suggest improvements.</p>
+        </div>
+        <div class="contact-item">
+          <h3 data-i18n="contactNoteTitle">For farmers</h3>
+          <p data-i18n="contactNoteBody">For crop treatment decisions, please confirm results in the field and consult your local agriculture officer or KVK.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p><span data-i18n="footerModel">Model:</span> <a href="https://huggingface.co/Skriller0208/Crop-Weed-Classifier" target="_blank" rel="noopener">Skriller0208/Crop-Weed-Classifier</a> (YOLOv8n, AGPL-3.0).</p>
-    <p data-i18n="footerCredit">Built for farmers in Chamarajanagar & Mysore. Runs on-device — no paid API.</p>
+    <div class="footer-inner">
+      <p><span data-i18n="footerModel">Model:</span> <a href="https://huggingface.co/Skriller0208/Crop-Weed-Classifier" target="_blank" rel="noopener">Skriller0208/Crop-Weed-Classifier</a> (YOLOv8n, AGPL-3.0).</p>
+      <p data-i18n="footerCredit">Built for farmers in Chamarajanagar &amp; Mysore. Runs in your browser ? no paid API.</p>
+    </div>
   </footer>
 
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>

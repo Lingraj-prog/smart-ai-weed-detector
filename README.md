@@ -116,8 +116,6 @@ Camera requires HTTPS — GitHub Pages provides it.
 ├── index.html          # App UI
 ├── styles.css          # Mobile-first styles
 ├── app.js              # Camera, ONNX inference, NMS, map, history, i18n
-├── sw.js               # Small offline shell cache
-├── manifest.webmanifest
 ├── assets/icon.svg
 ├── model/
 │   ├── model.json      # Model metadata (classes/input/credit) - easy to edit
