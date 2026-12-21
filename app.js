@@ -1,4 +1,4 @@
-﻿/* Smart AI Weed Detector
+/* Smart AI Weed Detector
  * Runs YOLOv8n (Crop/Weed) in the browser with onnxruntime-web.
  * Model: Skriller0208/Crop-Weed-Classifier (AGPL-3.0)
  */

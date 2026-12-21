@@ -1,4 +1,4 @@
-﻿# Smart AI Weed Detector
+# Smart AI Weed Detector
 
 Mobile-first web app that helps farmers in **Chamarajanagar and Mysore** spot weeds in a phone photo. Runs fully in the browser (no paid API, no backend).
 

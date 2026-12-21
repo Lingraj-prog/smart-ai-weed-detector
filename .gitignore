@@ -1,4 +1,4 @@
-﻿# build artifacts / local
+# build artifacts / local
 node_modules/
 .DS_Store
 Thumbs.db
@@ -11,7 +11,6 @@ __pycache__/
 .venv/
 
 # keep model weights out of git (built by CI / export script)
-model/best.onnx
 model/best.pt
 model/_hf/
 
