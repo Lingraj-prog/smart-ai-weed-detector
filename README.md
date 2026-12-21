@@ -92,6 +92,22 @@ python scripts/verify_onnx.py        # compares ONNX Runtime output to Python re
 
 Sample images in `sample-images/` are prediction examples from the model repo (for manual testing).
 
+## Location map and optional Supabase sync
+
+The location map uses Leaflet with OpenStreetMap tiles and attribution. It needs no API key and does not pre-download or cache map tiles. "Start live location" asks for permission only after a tap and uses `watchPosition`. "Stop" ends watching. The map shows your position, an accuracy circle and accuracy in metres.
+
+Camera scans attach the current GPS location when live location is available and add a marker: red for weeds detected, grey for no weeds detected, yellow when unsure. Uploaded photos never get your current location automatically. Tap the map to set their location. Tap a marker to see the date, field section, and weed and crop counts.
+
+Locations are saved on this device. "Delete history" removes saved scans and saved locations from the device. If Supabase is connected, sync is manual and only happens after you tick the consent box.
+
+To connect Supabase without committing secrets:
+
+1. Enable anonymous sign-ins in Supabase Auth.
+2. Run `docs/supabase-rls.sql` in the Supabase SQL editor. It enables Row Level Security and limits each anonymous user to their own rows.
+3. In the site, enter the project URL and the publishable/anon key. Never enter or commit a service role key or any secret key.
+
+The anon key and consent setting are stored only in this browser's local storage; no Supabase credentials are committed to this repository.
+
 ## Deploy (GitHub Pages)
 
 The repo includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that:

@@ -14,7 +14,11 @@
     lang: 'sawd_lang',
     history: 'sawd_history',
     map: 'sawd_map',
-    conf: 'sawd_conf'
+    conf: 'sawd_conf',
+    locations: 'sawd_locations',
+    supabaseUrl: 'sawd_supabase_url',
+    supabaseAnonKey: 'sawd_supabase_anon_key',
+    syncConsent: 'sawd_sync_consent'
   };
 
   // -------------------- i18n --------------------
@@ -58,7 +62,7 @@
       rows: 'Rows',
       cols: 'Cols',
       legendNone: 'Not scanned',
-      legendClear: 'No weeds',
+      legendClear: 'No weeds detected',
       legendLow: '1-2 weeds',
       legendMed: '3-5 weeds',
       legendHigh: '6+ weeds',
@@ -96,7 +100,56 @@
       modelLoadError: 'Could not load the AI model. Check your connection and reload the page. If you run this locally, use a local web server (see README).',
       invalidImage: 'Could not read this image. Please try another photo.',
       loadImageFirst: 'Please capture or upload a photo first.',
-      nothingToSave: 'Run a detection first, then save.'
+      nothingToSave: 'Run a detection first, then save.',
+      navMap: 'Location map',
+      step3: 'Step 3',
+      step4: 'Step 4',
+      liveMapTitle: 'Location map',
+      liveMapSub: 'OpenStreetMap shows saved scans. Live location is requested only when you tap Start.',
+      startLocation: 'Start live location',
+      stopLocation: 'Stop',
+      locationIdle: 'Live location is off.',
+      locationStarting: 'Asking for location permission…',
+      locationWatching: 'Live location is on.',
+      locationDenied: 'Location permission denied. Camera detection and photo upload still work.',
+      locationUnavailable: 'GPS location unavailable. Camera detection and photo upload still work.',
+      locationTimeout: 'Could not get a GPS fix. Camera detection and photo upload still work.',
+      locationUnsupported: 'This browser cannot track location. Camera detection and photo upload still work.',
+      locationStopped: 'Live location stopped.',
+      locationOffline: 'Offline: map tiles may not load. Detection and upload still work.',
+      mapUnavailable: 'Map library unavailable offline. Detection and upload still work.',
+      accuracyNone: 'Accuracy: not available',
+      accuracyMetres: 'Accuracy: {n} metres',
+      mapHint: 'Uploaded photos never get your current location automatically. Tap the map to set a location for an uploaded photo.',
+      mapLocationSet: 'Location set on the map for this scan.',
+      mapLocationWaiting: 'Tap the map to set this uploaded photo’s location.',
+      markerWeeds: 'Weeds detected',
+      markerUnsure: 'Not sure',
+      markerNone: 'No weeds detected',
+      markerPopupTitle: 'Scan location',
+      markerDate: 'Date',
+      markerWeedsLabel: 'Weeds',
+      markerCropsLabel: 'Crops',
+      markerVerdict: 'Result',
+      markerPending: 'Location selected; save this scan to add it to history.',
+      supabaseTitle: 'Optional Supabase sync',
+      supabaseSub: 'Locations stay on this device. Sync is manual, needs your consent, and needs Row Level Security enabled on the server.',
+      supabaseUrl: 'Project URL',
+      supabaseUrlPlaceholder: 'https://your-project.supabase.co',
+      supabaseAnonKey: 'Publishable / anon key',
+      supabaseAnonKeyPlaceholder: 'Anon key only; never use a secret key',
+      syncConsent: 'I consent to syncing saved scan locations to my Supabase project.',
+      syncNow: 'Sync locations now',
+      syncIdle: 'Supabase is not connected.',
+      syncNeedConfig: 'Enter your project URL and anon key first. Never use a secret key.',
+      syncNeedConsent: 'Tick the consent box before syncing.',
+      syncNoLocations: 'No saved scan locations to sync.',
+      syncing: 'Syncing…',
+      syncDone: 'Synced {n} saved scan locations.',
+      syncFailed: 'Sync failed. Your device history is still safe.',
+      deleteHistory: 'Delete history',
+      deleteHistoryConfirm: 'Delete saved history and all saved map locations from this device?',
+      historyDeleted: 'History and saved locations deleted.'
     },
     kn: {
       appName: 'ಸ್ಮಾರ್ಟ್ AI ಕಳೆ ಪತ್ತೆ',
@@ -137,7 +190,7 @@
       rows: 'ಸಾಲುಗಳು',
       cols: 'ಕಾಲಂಗಳು',
       legendNone: 'ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ',
-      legendClear: 'ಕಳೆ ಇಲ್ಲ',
+      legendClear: 'ಕಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
       legendLow: '1-2 ಕಳೆ',
       legendMed: '3-5 ಕಳೆ',
       legendHigh: '6+ ಕಳೆ',
@@ -186,7 +239,56 @@
       modelLoadError: 'AI ಮಾದರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ. ಸ್ಥಳೀಯವಾಗಿ ಚಾಲನೆ ಮಾಡುತ್ತಿದ್ದರೆ, ಸ್ಥಳೀಯ ವೆಬ್ ಸರ್ವರ್ ಬಳಸಿ (README ನೋಡಿ).',
       invalidImage: 'ಈ ಚಿತ್ರವನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಬೇರೆ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.',
       loadImageFirst: 'ದಯವಿಟ್ಟು ಮೊದಲು ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
-      nothingToSave: 'ಮೊದಲು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಉಳಿಸಿ.'
+      nothingToSave: 'ಮೊದಲು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಉಳಿಸಿ.',
+      navMap: 'ಸ್ಥಳ ನಕ್ಷೆ',
+      step3: 'ಹಂತ 3',
+      step4: 'ಹಂತ 4',
+      liveMapTitle: 'ಸ್ಥಳ ನಕ್ಷೆ',
+      liveMapSub: 'ಉಳಿಸಿದ ಪರಿಶೀಲನೆಗಳನ್ನು OpenStreetMap ತೋರಿಸುತ್ತದೆ. ನೀವು Start ಒತ್ತಿದಾಗ ಮಾತ್ರ ಲೈವ್ ಸ್ಥಳ ಕೇಳಲಾಗುತ್ತದೆ.',
+      startLocation: 'ಲೈವ್ ಸ್ಥಳ ಪ್ರಾರಂಭಿಸಿ',
+      stopLocation: 'ನಿಲ್ಲಿಸಿ',
+      locationIdle: 'ಲೈವ್ ಸ್ಥಳ ಆಫ್ ಆಗಿದೆ.',
+      locationStarting: 'ಸ್ಥಳದ ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತಿದೆ…',
+      locationWatching: 'ಲೈವ್ ಸ್ಥಳ ಆನ್ ಆಗಿದೆ.',
+      locationDenied: 'ಸ್ಥಳದ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಕ್ಯಾಮೆರಾ ಪರಿಶೀಲನೆ ಮತ್ತು ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      locationUnavailable: 'GPS ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಕ್ಯಾಮೆರಾ ಪರಿಶೀಲನೆ ಮತ್ತು ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      locationTimeout: 'GPS ಸಿಗಲಿಲ್ಲ. ಕ್ಯಾಮೆರಾ ಪರಿಶೀಲನೆ ಮತ್ತು ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      locationUnsupported: 'ಈ ಬ್ರೌಸರ್ ಸ್ಥಳವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗದು. ಕ್ಯಾಮೆರಾ ಪರಿಶೀಲನೆ ಮತ್ತು ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      locationStopped: 'ಲೈವ್ ಸ್ಥಳ ನಿಲ್ಲಿಸಲಾಗಿದೆ.',
+      locationOffline: 'ಆಫ್‍ಲೈನ್: ನಕ್ಷೆ ಲೋಡ್ ಆಗದಿರಬಹುದು. ಪರಿಶೀಲನೆ ಮತ್ತು ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      mapUnavailable: 'ನಕ್ಷೆ ಲೈಬ್ರರಿ ಆಫ್‍ಲೈನ್‍ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. ಪರಿಶೀಲನೆ ಮತ್ತು ಅಪ್‍ಲೋಡ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+      accuracyNone: 'ನಿಖರತೆ: ಲಭ್ಯವಿಲ್ಲ',
+      accuracyMetres: 'ನಿಖರತೆ: {n} ಮೀಟರ್',
+      mapHint: 'ಅಪ್‍ಲೋಡ್ ಮಾಡಿದ ಫೋಟೋಗಳಿಗೆ ಪ್ರಸ್ತುತ ಸ್ಥಳ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರುವುದಿಲ್ಲ. ಸ್ಥಳವನ್ನು ಹೊಂದಿಸಲು ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.',
+      mapLocationSet: 'ಈ ಪರಿಶೀಲನೆಗಾಗಿ ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳ ಹೊಂದಿಸಲಾಗಿದೆ.',
+      mapLocationWaiting: 'ಈ ಅಪ್‍ಲೋಡ್ ಮಾಡಿದ ಫೋಟೋದ ಸ್ಥಳವನ್ನು ಹೊಂದಿಸಲು ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.',
+      markerWeeds: 'ಕಳೆಗಳು ಕಂಡುಬಂದಿವೆ',
+      markerUnsure: 'ಖಚಿತವಿಲ್ಲ',
+      markerNone: 'ಕಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+      markerPopupTitle: 'ಪರಿಶೀಲನೆ ಸ್ಥಳ',
+      markerDate: 'ದಿನಾಂಕ',
+      markerWeedsLabel: 'ಕಳೆಗಳು',
+      markerCropsLabel: 'ಬೆಳೆಗಳು',
+      markerVerdict: 'ಫಲಿತಾಂಶ',
+      markerPending: 'ಸ್ಥಳ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ; ಇತಿಹಾಸಕ್ಕೆ ಸೇರಿಸಲು ಈ ಪರಿಶೀಲನೆಯನ್ನು ಉಳಿಸಿ.',
+      supabaseTitle: 'ಐಚ್ಛಿಕ Supabase ಸಿಂಕ್',
+      supabaseSub: 'ಸ್ಥಳಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಸಿಂಕ್ ಹಸ್ತಚಾಲಿತ, ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ಅಗತ್ಯ, ಮತ್ತು ಸರ್ವರ್‍ನಲ್ಲಿ Row Level Security ಸಕ್ರಿಯವಾಗಿರಬೇಕು.',
+      supabaseUrl: 'ಪ್ರಾಜೆಕ್ಟ್ URL',
+      supabaseUrlPlaceholder: 'https://your-project.supabase.co',
+      supabaseAnonKey: 'Publishable / anon key',
+      supabaseAnonKeyPlaceholder: 'Anon key ಮಾತ್ರ; secret key ಬಳಸಬೇಡಿ',
+      syncConsent: 'ಉಳಿಸಿದ ಪರಿಶೀಲನೆ ಸ್ಥಳಗಳನ್ನು ನನ್ನ Supabase ಪ್ರಾಜೆಕ್ಟ್‍ಗೆ ಸಿಂಕ್ ಮಾಡಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.',
+      syncNow: 'ಸ್ಥಳಗಳನ್ನು ಈಗ ಸಿಂಕ್ ಮಾಡಿ',
+      syncIdle: 'Supabase ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ.',
+      syncNeedConfig: 'ಮೊದಲು ಪ್ರಾಜೆಕ್ಟ್ URL ಮತ್ತು anon key ನಮೂದಿಸಿ. Secret key ಬಳಸಬೇಡಿ.',
+      syncNeedConsent: 'ಸಿಂಕ್ ಮಾಡುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಪೆಟ್ಟಿಗೆಯನ್ನು ಗುರುತಿಸಿ.',
+      syncNoLocations: 'ಸಿಂಕ್ ಮಾಡಲು ಉಳಿಸಿದ ಸ್ಥಳಗಳಿಲ್ಲ.',
+      syncing: 'ಸಿಂಕ್ ಆಗುತ್ತಿದೆ…',
+      syncDone: '{n} ಉಳಿಸಿದ ಪರಿಶೀಲನೆ ಸ್ಥಳಗಳು ಸಿಂಕ್ ಆದವು.',
+      syncFailed: 'ಸಿಂಕ್ ವಿಫಲವಾಯಿತು. ಸಾಧನದ ಇತಿಹಾಸ ಸುರಕ್ಷಿತವಾಗಿದೆ.',
+      deleteHistory: 'ಇತಿಹಾಸ ಅಳಿಸಿ',
+      deleteHistoryConfirm: 'ಈ ಸಾಧನದಲ್ಲಿರುವ ಉಳಿಸಿದ ಇತಿಹಾಸ ಮತ್ತು ನಕ್ಷೆ ಸ್ಥಳಗಳನ್ನು ಅಳಿಸುವುದೇ?',
+      historyDeleted: 'ಇತಿಹಾಸ ಮತ್ತು ಉಳಿಸಿದ ಸ್ಥಳಗಳು ಅಳಿಸಲಾಗಿದೆ.'
     }
   };
   // -------------------- State --------------------
@@ -202,7 +304,19 @@
     stream: null,
     map: loadMap(),
     history: loadHistory(),
-    selectedSection: 1
+    selectedSection: 1,
+    locations: loadLocations(),
+    ongoingLocations: [],
+    liveWatchId: null,
+    livePosition: null,
+    pendingMapLocation: null,
+    geoMap: null,
+    liveMarker: null,
+    liveCircle: null,
+    markerLayer: null,
+    pendingMarker: null,
+    locationStatusKey: null,
+    locationStatusKind: 'neutral'
   };
 
   // -------------------- DOM --------------------
@@ -240,6 +354,17 @@
   const mapCols = $('mapCols');
   const langToggle = $('langToggle');
   const langLabel = $('langLabel');
+  const geoMapEl = $('geoMap');
+  const btnStartLocation = $('btnStartLocation');
+  const btnStopLocation = $('btnStopLocation');
+  const locationStatus = $('locationStatus');
+  const locationAccuracy = $('locationAccuracy');
+  const mapHint = $('mapHint');
+  const supabaseUrlEl = $('supabaseUrl');
+  const supabaseAnonKeyEl = $('supabaseAnonKey');
+  const syncConsentEl = $('syncConsent');
+  const btnSyncSupabase = $('btnSyncSupabase');
+  const syncStatus = $('syncStatus');
 
   // -------------------- Utilities --------------------
   function t(key, vars) {
@@ -258,6 +383,9 @@
       const val = t(key);
       if (val.indexOf('<') !== -1) el.innerHTML = val;
       else el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
     });
     langLabel.textContent = state.lang === 'kn' ? 'ಕನ್ನಡ' : 'English';
   }
@@ -313,6 +441,18 @@
     return { rows, cols, cells };
   }
   function saveMap() { localStorage.setItem(STORAGE_KEYS.map, JSON.stringify(state.map)); }
+  function loadLocations() {
+    try {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.locations) || '[]');
+      return Array.isArray(items) ? items.filter(isValidLocation) : [];
+    } catch { return []; }
+  }
+  function saveLocations() {
+    localStorage.setItem(STORAGE_KEYS.locations, JSON.stringify(state.locations.slice(0, 100)));
+  }
+  function isValidLocation(item) {
+    return item && Number.isFinite(item.lat) && Number.isFinite(item.lng);
+  }
 
   // -------------------- Model loading --------------------
   async function loadModelMeta() {
@@ -399,7 +539,7 @@
     ctx.drawImage(video, 0, 0, w, h);
     const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
     stopCamera();
-    loadImageFromSrc(dataUrl, 'camera-capture.jpg').then(() => runDetection()).catch(err => showError(t('invalidImage')));
+    loadImageFromSrc(dataUrl, 'camera-capture.jpg', 'camera').then(() => runDetection()).catch(err => showError(t('invalidImage')));
   }
 
   function handleFile(file) {
@@ -408,18 +548,18 @@
     const reader = new FileReader();
     reader.onerror = () => showError(t('invalidImage'));
     reader.onload = (e) => {
-      loadImageFromSrc(e.target.result, file.name)
+      loadImageFromSrc(e.target.result, file.name, 'upload')
         .then(() => runDetection())
         .catch(() => showError(t('invalidImage')));
     };
     reader.readAsDataURL(file);
   }
 
-  function loadImageFromSrc(src, name) {
+  function loadImageFromSrc(src, name, source) {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
-        state.currentImage = { src, name: name || 'photo.jpg', width: img.naturalWidth, height: img.naturalHeight, element: img };
+        state.currentImage = { src, name: name || 'photo.jpg', source: source || 'upload', width: img.naturalWidth, height: img.naturalHeight, element: img };
         photo.src = src;
         viewport.classList.add('has-photo');
         viewport.classList.remove('live');
@@ -597,6 +737,8 @@
     const cropCount = detections.filter(d => isCropLabel(d.label)).length;
     const avgConf = detections.length ? (detections.reduce((s, d) => s + d.conf, 0) / detections.length) : null;
 
+    const previousLocation = state.lastInference && state.currentImage && state.lastInference.imageSrc === state.currentImage.src
+      ? state.lastInference.location : null;
     state.lastInference = {
       detections,
       weedCount,
@@ -604,6 +746,8 @@
       avgConf,
       imageSrc: state.currentImage ? state.currentImage.src : null,
       name: state.currentImage ? state.currentImage.name : 'photo',
+      source: state.currentImage ? state.currentImage.source : 'upload',
+      location: previousLocation || null,
       ts: Date.now(),
       confThreshold: state.confThreshold
     };
@@ -615,6 +759,9 @@
     renderDetections(detections);
     drawBoxes(detections);
     updateVerdict(detections, weedCount, avgConf);
+    attachLiveLocationToScan();
+    attachPendingLocationToScan();
+    updateMapHint();
     btnSave.disabled = false;
     btnApplyToSection.disabled = false;
   }
@@ -625,6 +772,19 @@
   function setVerdict(kind, msg) {
     verdict.setAttribute('data-kind', kind);
     verdictText.textContent = msg;
+  }
+
+  function verdictKind(result) {
+    if (!result) return 'none';
+    if (result.weedCount > 0) return 'bad';
+    if (result.avgConf != null && result.avgConf < 0.45) return 'warn';
+    return 'good';
+  }
+
+  function verdictLabel(kind) {
+    if (kind === 'bad') return t('markerWeeds');
+    if (kind === 'warn') return t('markerUnsure');
+    return t('markerNone');
   }
 
   function updateVerdict(detections, weedCount, avgConf) {
@@ -753,6 +913,322 @@
     if (state.currentDetections.length) drawBoxes(state.currentDetections);
     else clearOverlay();
   });
+  function setLocationStatus(msg, kind, key) {
+    locationStatus.textContent = msg;
+    locationStatus.setAttribute('data-kind', kind || 'neutral');
+    state.locationStatusKey = key || null;
+    state.locationStatusKind = kind || 'neutral';
+  }
+
+  function setAccuracyText(position) {
+    const accuracy = position && Number.isFinite(position.accuracy) ? Math.round(position.accuracy) : null;
+    locationAccuracy.textContent = accuracy == null ? t('accuracyNone') : t('accuracyMetres', { n: accuracy });
+  }
+
+  function updateLocationControls() {
+    const watching = state.liveWatchId != null;
+    btnStartLocation.disabled = watching;
+    btnStopLocation.disabled = !watching;
+  }
+
+  function updateMapHint() {
+    const waiting = state.lastInference && state.lastInference.source === 'upload' && !state.lastInference.location;
+    mapHint.textContent = waiting ? t('mapLocationWaiting') : t('mapHint');
+  }
+
+  function initGeoMap() {
+    if (typeof L === 'undefined' || !geoMapEl) {
+      setLocationStatus(t('mapUnavailable'), 'bad', 'mapUnavailable');
+      btnStartLocation.disabled = true;
+      btnStopLocation.disabled = true;
+      return;
+    }
+    state.geoMap = L.map(geoMapEl, { prefersCanvas: true }).setView([12.5, 76.6], 8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(state.geoMap);
+    state.markerLayer = L.layerGroup().addTo(state.geoMap);
+    state.geoMap.on('click', handleMapClick);
+    renderGeoMarkers();
+    updateLocationControls();
+    if (!navigator.onLine) setLocationStatus(t('locationOffline'), 'warn', 'locationOffline');
+  }
+
+  function createScanIcon(kind, pending) {
+    const cls = pending ? 'scan-marker-pending' : (kind === 'bad' ? 'scan-marker-weeds' : (kind === 'warn' ? 'scan-marker-unsure' : 'scan-marker-none'));
+    return L.divIcon({ className: 'scan-marker ' + cls, iconSize: [16, 16], iconAnchor: [8, 8] });
+  }
+
+  function locationRecordFromScan(scan, source) {
+    if (!scan || !scan.location || !Number.isFinite(scan.location.lat) || !Number.isFinite(scan.location.lng)) return null;
+    return {
+      id: scan.location.id || ('loc_' + uid()),
+      scanId: scan.id || ('scan_' + uid()),
+      ts: scan.ts || Date.now(),
+      lat: scan.location.lat,
+      lng: scan.location.lng,
+      accuracy: scan.location.accuracy,
+      section: state.selectedSection,
+      weedCount: scan.weedCount,
+      cropCount: scan.cropCount,
+      verdict: verdictKind(scan),
+      source: source || scan.source || 'camera',
+      synced: Boolean(scan.location.synced)
+    };
+  }
+
+  function saveLocationRecord(record) {
+    if (!record) return;
+    const idx = state.locations.findIndex(item => item.id === record.id);
+    if (idx >= 0) state.locations[idx] = record;
+    else state.locations.unshift(record);
+    state.locations = state.locations.slice(0, 100);
+    saveLocations();
+    addScanMarker(record);
+  }
+
+  function popupHtml(record) {
+    const kind = record.verdict || (record.weedCount > 0 ? 'bad' : 'good');
+    return '<div class="scan-popup-title">' + escapeHtml(t('markerPopupTitle')) + '</div>' +
+      '<p>' + escapeHtml(t('markerDate')) + ': ' + escapeHtml(nowLabel(record.ts)) + '</p>' +
+      '<p>' + escapeHtml(t('section')) + ': ' + escapeHtml(String(record.section == null ? '-' : record.section)) + '</p>' +
+      '<p>' + escapeHtml(t('markerWeedsLabel')) + ': ' + escapeHtml(String(record.weedCount == null ? '-' : record.weedCount)) + '</p>' +
+      '<p>' + escapeHtml(t('markerCropsLabel')) + ': ' + escapeHtml(String(record.cropCount == null ? '-' : record.cropCount)) + '</p>' +
+      '<p>' + escapeHtml(t('markerVerdict')) + ': ' + escapeHtml(verdictLabel(kind)) + '</p>';
+  }
+
+  function addScanMarker(record) {
+    if (!state.markerLayer || !isValidLocation(record)) return;
+    const existing = state.ongoingLocations.find(item => item.marker && item.id === record.id);
+    if (existing) existing.marker.remove();
+    const marker = L.marker([record.lat, record.lng], { icon: createScanIcon(record.verdict, false) })
+      .bindPopup(popupHtml(record));
+    marker.addTo(state.markerLayer);
+    state.ongoingLocations = state.ongoingLocations.filter(item => item.id !== record.id);
+    state.ongoingLocations.push({ id: record.id, marker });
+  }
+
+  function renderGeoMarkers() {
+    if (!state.markerLayer) return;
+    state.markerLayer.clearLayers();
+    state.ongoingLocations = [];
+    state.locations.filter(isValidLocation).forEach(addScanMarker);
+    if (state.pendingMapLocation && state.geoMap) {
+      const marker = L.marker([state.pendingMapLocation.lat, state.pendingMapLocation.lng], { icon: createScanIcon('pending', true) })
+        .addTo(state.markerLayer)
+        .bindPopup(t('markerPending'));
+      state.pendingMarker = marker;
+    }
+  }
+
+  function removePendingMarker() {
+    if (state.pendingMarker) state.pendingMarker.remove();
+    state.pendingMarker = null;
+  }
+
+  function attachLiveLocationToScan() {
+    const scan = state.lastInference;
+    if (!scan || scan.source !== 'camera' || scan.location || !state.livePosition) return;
+    const record = locationRecordFromScan({ ...scan, location: { ...state.livePosition, id: 'loc_' + uid() } }, 'camera');
+    scan.location = { ...record };
+    saveLocationRecord(record);
+    updateMapHint();
+  }
+
+  function attachPendingLocationToScan() {
+    const scan = state.lastInference;
+    if (!scan || scan.location || !state.pendingMapLocation) return;
+    const record = locationRecordFromScan({ ...scan, location: { ...state.pendingMapLocation, id: 'loc_' + uid() } }, 'map');
+    scan.location = { ...record };
+    saveLocationRecord(record);
+    state.pendingMapLocation = null;
+    removePendingMarker();
+    setLocationStatus(t('mapLocationSet'), 'good', 'mapLocationSet');
+    updateMapHint();
+  }
+
+  function handleMapClick(event) {
+    state.pendingMapLocation = { lat: event.latlng.lat, lng: event.latlng.lng, accuracy: null };
+    removePendingMarker();
+    if (state.pendingMarker) state.pendingMarker.remove();
+    state.pendingMarker = L.marker([state.pendingMapLocation.lat, state.pendingMapLocation.lng], { icon: createScanIcon('pending', true) })
+      .addTo(state.markerLayer)
+      .bindPopup(t('markerPending'))
+      .openPopup();
+    const attached = Boolean(state.lastInference && !state.lastInference.location);
+    attachPendingLocationToScan();
+    if (!attached) setLocationStatus(t('mapLocationSet'), 'good', 'mapLocationSet');
+  }
+
+  function updateLivePosition(position) {
+    const coords = position && position.coords;
+    if (!coords || !Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) return;
+    const accuracy = Number.isFinite(coords.accuracy) ? Math.max(0, coords.accuracy) : null;
+    state.livePosition = { lat: coords.latitude, lng: coords.longitude, accuracy };
+    setLocationStatus(t('locationWatching'), 'good', 'locationWatching');
+    setAccuracyText(state.livePosition);
+    if (state.geoMap && typeof L !== 'undefined') {
+      if (state.liveCircle) state.liveCircle.setLatLng([state.livePosition.lat, state.livePosition.lng]).setRadius(accuracy || 1);
+      else state.liveCircle = L.circle([state.livePosition.lat, state.livePosition.lng], {
+        radius: accuracy || 1,
+        color: '#3567b7',
+        fillColor: '#8ab4f8',
+        fillOpacity: 0.18,
+        weight: 1
+      }).addTo(state.geoMap);
+      if (state.liveMarker) state.liveMarker.setLatLng([state.livePosition.lat, state.livePosition.lng]);
+      else state.liveMarker = L.circleMarker([state.livePosition.lat, state.livePosition.lng], {
+        radius: 7,
+        color: '#fff',
+        weight: 2,
+        fillColor: '#3567b7',
+        fillOpacity: 1
+      }).addTo(state.geoMap);
+      state.geoMap.setView([state.livePosition.lat, state.livePosition.lng], Math.max(state.geoMap.getZoom(), 13));
+    }
+    attachLiveLocationToScan();
+  }
+
+  function handleLocationError(error) {
+    const name = error && error.name;
+    if (name === 'PERMISSION_DENIED') {
+      stopLiveLocation();
+      setLocationStatus(t('locationDenied'), 'bad', 'locationDenied');
+    } else if (name === 'POSITION_UNAVAILABLE') {
+      setLocationStatus(t('locationUnavailable'), 'warn', 'locationUnavailable');
+    } else if (name === 'TIMEOUT') {
+      setLocationStatus(t('locationTimeout'), 'warn', 'locationTimeout');
+    } else {
+      setLocationStatus(t('locationUnavailable'), 'warn', 'locationUnavailable');
+    }
+    setAccuracyText(null);
+  }
+
+  function startLiveLocation() {
+    if (!navigator.geolocation) {
+      setLocationStatus(t('locationUnsupported'), 'bad', 'locationUnsupported');
+      return;
+    }
+    if (state.liveWatchId != null) return;
+    setLocationStatus(t('locationStarting'), 'warn', 'locationStarting');
+    state.liveWatchId = navigator.geolocation.watchPosition(updateLivePosition, handleLocationError, {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 15000
+    });
+    updateLocationControls();
+  }
+
+  function stopLiveLocation() {
+    if (state.liveWatchId != null) {
+      navigator.geolocation.clearWatch(state.liveWatchId);
+      state.liveWatchId = null;
+    }
+    state.livePosition = null;
+    if (state.liveMarker) { state.liveMarker.remove(); state.liveMarker = null; }
+    if (state.liveCircle) { state.liveCircle.remove(); state.liveCircle = null; }
+    setAccuracyText(null);
+    updateLocationControls();
+    setLocationStatus(t('locationStopped'), 'neutral', 'locationStopped');
+  }
+
+  function supabaseConfig() {
+    return {
+      url: (supabaseUrlEl.value || '').trim().replace(/\/+$/, ''),
+      key: (supabaseAnonKeyEl.value || '').trim()
+    };
+  }
+
+  function updateSyncControls() {
+    const config = supabaseConfig();
+    const connected = /^https:\/\/[^\s]+\.supabase\.co$/i.test(config.url) && config.key.length > 20 && !/service_role|secret/i.test(config.key);
+    btnSyncSupabase.disabled = !connected || !syncConsentEl.checked;
+    if (!connected) setSyncStatus(t('syncNeedConfig'));
+    else if (!syncConsentEl.checked) setSyncStatus(t('syncNeedConsent'));
+    else setSyncStatus(t('syncIdle'));
+  }
+
+  function setSyncStatus(msg) {
+    syncStatus.textContent = msg;
+  }
+
+  function persistSupabaseUi() {
+    const config = supabaseConfig();
+    localStorage.setItem(STORAGE_KEYS.supabaseUrl, config.url);
+    localStorage.setItem(STORAGE_KEYS.supabaseAnonKey, config.key);
+    localStorage.setItem(STORAGE_KEYS.syncConsent, syncConsentEl.checked ? '1' : '0');
+    updateSyncControls();
+  }
+
+  function initSupabaseUi() {
+    supabaseUrlEl.value = localStorage.getItem(STORAGE_KEYS.supabaseUrl) || '';
+    supabaseAnonKeyEl.value = localStorage.getItem(STORAGE_KEYS.supabaseAnonKey) || '';
+    syncConsentEl.checked = localStorage.getItem(STORAGE_KEYS.syncConsent) === '1';
+    updateSyncControls();
+  }
+
+  async function anonymousSession(config) {
+    const res = await fetch(config.url + '/auth/v1/signup', {
+      method: 'POST',
+      headers: { 'apikey': config.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { app: 'smart-ai-weed-detector' } })
+    });
+    if (!res.ok) throw new Error('auth ' + res.status);
+    const data = await res.json();
+    const token = data.access_token || (data.session && data.session.access_token);
+    const user = data.user || (data.session && data.session.user);
+    if (!token || !user || !user.id) throw new Error('no anonymous session');
+    return { token, userId: user.id };
+  }
+
+  async function syncLocationsToSupabase() {
+    const config = supabaseConfig();
+    if (!syncConsentEl.checked) { setSyncStatus(t('syncNeedConsent')); return; }
+    if (!/^https:\/\/[^\s]+\.supabase\.co$/i.test(config.url) || config.key.length < 20 || /service_role|secret/i.test(config.key)) {
+      setSyncStatus(t('syncNeedConfig'));
+      return;
+    }
+    if (!state.locations.length) { setSyncStatus(t('syncNoLocations')); return; }
+    btnSyncSupabase.disabled = true;
+    setSyncStatus(t('syncing'));
+    try {
+      const session = await anonymousSession(config);
+      const rows = state.locations.map(item => ({
+        id: item.id,
+        user_id: session.userId,
+        created_at: new Date(item.ts || Date.now()).toISOString(),
+        lat: item.lat,
+        lng: item.lng,
+        accuracy_m: Number.isFinite(item.accuracy) ? Math.round(item.accuracy) : null,
+        section: item.section,
+        weed_count: item.weedCount,
+        crop_count: item.cropCount,
+        verdict: item.verdict || (item.weedCount > 0 ? 'weeds' : 'none'),
+        source: item.source || 'camera'
+      }));
+      const res = await fetch(config.url + '/rest/v1/weed_scans', {
+        method: 'POST',
+        headers: {
+          'apikey': config.key,
+          'Authorization': 'Bearer ' + session.token,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify(rows)
+      });
+      if (!res.ok) throw new Error('sync ' + res.status);
+      state.locations.forEach(item => { item.synced = true; });
+      saveLocations();
+      setSyncStatus(t('syncDone', { n: rows.length }));
+    } catch (err) {
+      console.error(err);
+      setSyncStatus(t('syncFailed'));
+    } finally {
+      updateSyncControls();
+    }
+  }
+
   // -------------------- Field map --------------------
   function renderMap() {
     fieldMapEl.innerHTML = '';
@@ -858,6 +1334,9 @@
       cropCount: state.lastInference.cropCount,
       avgConf: state.lastInference.avgConf,
       confThreshold: state.lastInference.confThreshold,
+      source: state.lastInference.source || 'upload',
+      location: state.lastInference.location || null,
+      section: state.selectedSection,
       thumb: makeThumbnail(state.lastInference.imageSrc, 160)
     };
     state.history.unshift(item);
@@ -884,9 +1363,20 @@
   }
 
   function clearHistory() {
+    if (!window.confirm(t('deleteHistoryConfirm'))) return;
     state.history = [];
+    state.locations = [];
+    state.ongoingLocations.forEach(item => { if (item.marker) item.marker.remove(); });
+    state.ongoingLocations = [];
+    if (state.markerLayer) state.markerLayer.clearLayers();
+    if (state.lastInference) state.lastInference.location = null;
+    state.pendingMapLocation = null;
+    removePendingMarker();
     saveHistory();
+    saveLocations();
     renderHistory();
+    updateMapHint();
+    setSyncStatus(t('syncIdle'));
   }
   // -------------------- Actions --------------------
   function resetScan() {
@@ -895,6 +1385,8 @@
     state.currentDetections = [];
     state.rawOutput = null;
     state.lastInference = null;
+    state.pendingMapLocation = null;
+    removePendingMarker();
     photo.removeAttribute('src');
     photo.style.display = 'none';
     viewport.classList.remove('has-photo');
@@ -909,6 +1401,7 @@
     btnSave.disabled = true;
     btnApplyToSection.disabled = true;
     showError('');
+    updateMapHint();
   }
 
   function syncConfUi() {
@@ -931,6 +1424,10 @@
     syncConfUi();
     renderMap();
     renderHistory();
+    renderGeoMarkers();
+    updateMapHint();
+    updateSyncControls();
+    if (state.locationStatusKey) setLocationStatus(t(state.locationStatusKey), state.locationStatusKind, state.locationStatusKey);
     if (state.lastInference) {
       renderDetections(state.currentDetections);
       drawBoxes(state.currentDetections);
@@ -960,6 +1457,20 @@
     btnApplyToSection.addEventListener('click', () => { applyResultToSection(); });
     btnClearMap.addEventListener('click', clearMap);
     btnClearHistory.addEventListener('click', clearHistory);
+    btnStartLocation.addEventListener('click', startLiveLocation);
+    btnStopLocation.addEventListener('click', stopLiveLocation);
+    btnSyncSupabase.addEventListener('click', syncLocationsToSupabase);
+    supabaseUrlEl.addEventListener('input', persistSupabaseUi);
+    supabaseAnonKeyEl.addEventListener('input', persistSupabaseUi);
+    syncConsentEl.addEventListener('change', persistSupabaseUi);
+    window.addEventListener('offline', () => {
+      if (!state.livePosition) setLocationStatus(t('locationOffline'), 'warn', 'locationOffline');
+    });
+    window.addEventListener('online', () => {
+      if (state.locationStatusKey === 'locationOffline' && state.liveWatchId == null) {
+        setLocationStatus(t('locationIdle'), 'neutral', 'locationIdle');
+      }
+    });
     confSlider.addEventListener('input', onConfChange);
     mapRows.addEventListener('change', rebuildMap);
     mapCols.addEventListener('change', rebuildMap);
@@ -994,6 +1505,10 @@
     renderMap();
     renderHistory();
     renderDetections([]);
+    setLocationStatus(t('locationIdle'), 'neutral', 'locationIdle');
+    initGeoMap();
+    initSupabaseUi();
+    updateMapHint();
     setVerdict('neutral', t('verdictIdle'));
 
     // Unregister any old service worker from previous PWA version

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,6 +38,7 @@
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="#home" data-i18n="navHome">Home</a>
         <a class="nav-link" href="#detect" data-i18n="navDetect">Detect</a>
+        <a class="nav-link" href="#live-map" data-i18n="navMap">Location map</a>
         <a class="nav-link" href="#about" data-i18n="navAbout">About Project</a>
         <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -211,7 +213,7 @@
 
       <div class="map-legend">
         <span class="legend-item"><i class="swatch sw-none"></i><span data-i18n="legendNone">Not scanned</span></span>
-        <span class="legend-item"><i class="swatch sw-clear"></i><span data-i18n="legendClear">No weeds</span></span>
+        <span class="legend-item"><i class="swatch sw-clear"></i><span data-i18n="legendClear">No weeds detected</span></span>
         <span class="legend-item"><i class="swatch sw-low"></i><span data-i18n="legendLow">1-2 weeds</span></span>
         <span class="legend-item"><i class="swatch sw-med"></i><span data-i18n="legendMed">3-5 weeds</span></span>
         <span class="legend-item"><i class="swatch sw-high"></i><span data-i18n="legendHigh">6+ weeds</span></span>
@@ -231,15 +233,58 @@
         </div>
       </div>
     </section>
-    <section class="card" aria-labelledby="history-title">
+    <section id="live-map" class="card" aria-labelledby="live-map-title">
       <div class="card-head row">
         <div>
           <p class="eyebrow" data-i18n="step3">Step 3</p>
+          <h2 id="live-map-title" data-i18n="liveMapTitle">Location map</h2>
+          <p class="sub" data-i18n="liveMapSub">Use OpenStreetMap to see saved scans. Live location is requested only when you tap Start.</p>
+        </div>
+      </div>
+
+      <div class="location-controls">
+        <button id="btnStartLocation" class="btn btn-primary btn-small" type="button">
+          <span data-i18n="startLocation">Start live location</span>
+        </button>
+        <button id="btnStopLocation" class="btn btn-ghost btn-small" type="button" disabled>
+          <span data-i18n="stopLocation">Stop</span>
+        </button>
+        <p id="locationStatus" class="location-status" data-i18n="locationIdle">Live location is off.</p>
+        <p id="locationAccuracy" class="location-accuracy" data-i18n="accuracyNone">Accuracy: not available</p>
+      </div>
+
+      <div id="geoMap" class="geo-map" role="application" aria-label="OpenStreetMap scan location map"></div>
+      <p id="mapHint" class="muted small" data-i18n="mapHint">Uploaded photos never get your current location automatically. Tap the map to set a location for an uploaded photo.</p>
+      <div class="map-legend location-legend">
+        <span class="legend-item"><i class="swatch sw-weed"></i><span data-i18n="markerWeeds">Weeds detected</span></span>
+        <span class="legend-item"><i class="swatch sw-unsure"></i><span data-i18n="markerUnsure">Not sure</span></span>
+        <span class="legend-item"><i class="swatch sw-grey"></i><span data-i18n="markerNone">No weeds detected</span></span>
+      </div>
+
+      <details class="supabase-panel">
+        <summary data-i18n="supabaseTitle">Optional Supabase sync</summary>
+        <p class="muted small" data-i18n="supabaseSub">Locations stay on this device. Sync is manual, needs your consent, and needs Row Level Security enabled on the server.</p>
+        <div class="supabase-grid">
+          <label><span data-i18n="supabaseUrl">Project URL</span><input id="supabaseUrl" type="url" autocomplete="off" inputmode="url" data-i18n-placeholder="supabaseUrlPlaceholder" placeholder="https://your-project.supabase.co"></label>
+          <label><span data-i18n="supabaseAnonKey">Publishable / anon key</span><input id="supabaseAnonKey" type="text" autocomplete="off" data-i18n-placeholder="supabaseAnonKeyPlaceholder" placeholder="Anon key only; never use a secret key"></label>
+        </div>
+        <label class="consent-label"><input id="syncConsent" type="checkbox"><span data-i18n="syncConsent">I consent to syncing saved scan locations to my Supabase project.</span></label>
+        <button id="btnSyncSupabase" class="btn btn-secondary btn-small" type="button" disabled>
+          <span data-i18n="syncNow">Sync locations now</span>
+        </button>
+        <p id="syncStatus" class="muted small" role="status" aria-live="polite" data-i18n="syncIdle">Supabase is not connected.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <div class="card-head row">
+        <div>
+          <p class="eyebrow" data-i18n="step4">Step 4</p>
           <h2 id="history-title" data-i18n="historyTitle">Scan history</h2>
           <p class="sub" data-i18n="historySub">Saved on this device only. Useful to track a field over time.</p>
         </div>
         <button id="btnClearHistory" class="btn btn-ghost btn-small" type="button">
-          <span data-i18n="clearHistory">Clear history</span>
+          <span data-i18n="deleteHistory">Delete history</span>
         </button>
       </div>
       <div id="historyList" class="history-list">
@@ -297,6 +342,7 @@
   </footer>
 
   <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script defer src="app.js"></script>
 </body>
 </html>

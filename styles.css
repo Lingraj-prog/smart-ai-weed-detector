@@ -288,6 +288,32 @@ input[type="range"] { width: 100%; accent-color: var(--leaf); cursor: pointer; m
 .sw-low { background: #f3df8a; }
 .sw-med { background: #f2b66d; }
 .sw-high { background: #e07a5f; }
+.sw-weed { background: #d64545; }
+.sw-unsure { background: #e6a23c; }
+.sw-grey { background: #8d8d8d; }
+
+.location-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+.location-status, .location-accuracy { margin: 0; font-size: 0.86rem; color: var(--soil-2); font-weight: 600; }
+.location-status[data-kind="good"] { color: var(--leaf-dark); }
+.location-status[data-kind="warn"] { color: #936400; }
+.location-status[data-kind="bad"] { color: var(--danger); }
+.geo-map { width: 100%; height: 360px; border-radius: 12px; border: 1px solid #d6ccba; background: #e8e4da; z-index: 1; }
+.location-legend { margin: 12px 0 0; }
+.leaflet-popup-content { font-family: "Noto Sans", "Noto Sans Kannada", system-ui, sans-serif; }
+.leaflet-popup-content p { margin: 2px 0; }
+.scan-popup-title { font-weight: 700; color: var(--leaf-dark); }
+.scan-marker { border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.scan-marker-weeds { background: #d64545; }
+.scan-marker-unsure { background: #e6a23c; }
+.scan-marker-none { background: #8d8d8d; }
+.scan-marker-pending { background: #3567b7; }
+.supabase-panel { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.supabase-panel summary { cursor: pointer; font-weight: 700; color: var(--leaf-dark); }
+.supabase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.supabase-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; font-weight: 600; }
+.supabase-grid input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #d6ccba; border-radius: 8px; background: #fff; }
+.consent-label { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; font-size: 0.86rem; }
+.consent-label input { margin-top: 4px; }
 
 .map-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
 .field-map {
