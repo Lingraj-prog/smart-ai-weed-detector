@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "note": "Leave rows empty / unverified. Do not invent agronomic values. Only rows with verified:true are shown as advice in the app.",
+  "rows": [
+    {
+      "crop": "",
+      "weed": "Example weed species",
+      "growth_stage": "",
+      "method": "",
+      "product": "",
+      "dose": "",
+      "timing": "",
+      "safety_note": "",
+      "source_name": "",
+      "source_link": "",
+      "verified": false,
+      "language": "en"
+    },
+    {
+      "crop": "",
+      "weed": "Example weed species",
+      "growth_stage": "",
+      "method": "",
+      "product": "",
+      "dose": "",
+      "timing": "",
+      "safety_note": "",
+      "source_name": "",
+      "source_link": "",
+      "verified": false,
+      "language": "kn"
+    }
+  ]
+}

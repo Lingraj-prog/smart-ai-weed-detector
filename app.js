@@ -288,7 +288,47 @@
       syncFailed: 'ಸಿಂಕ್ ವಿಫಲವಾಯಿತು. ಸಾಧನದ ಇತಿಹಾಸ ಸುರಕ್ಷಿತವಾಗಿದೆ.',
       deleteHistory: 'ಇತಿಹಾಸ ಅಳಿಸಿ',
       deleteHistoryConfirm: 'ಈ ಸಾಧನದಲ್ಲಿರುವ ಉಳಿಸಿದ ಇತಿಹಾಸ ಮತ್ತು ನಕ್ಷೆ ಸ್ಥಳಗಳನ್ನು ಅಳಿಸುವುದೇ?',
-      historyDeleted: 'ಇತಿಹಾಸ ಮತ್ತು ಉಳಿಸಿದ ಸ್ಥಳಗಳು ಅಳಿಸಲಾಗಿದೆ.'
+      historyDeleted: 'ಇತಿಹಾಸ ಮತ್ತು ಉಳಿಸಿದ ಸ್ಥಳಗಳು ಅಳಿಸಲಾಗಿದೆ.',
+      navDrone: '?????? ???????????',
+      adviceTitle: '???? (???????????? ?????)',
+      adviceNoVerified: '?????????? ???? ????. ????? ???? ???????????? ?????????',
+      adviceManualDefault: '???????? ????: ?????????? ?????? ???? ?????????? ?????? ??? ????????.',
+      adviceCropLabel: '???? (??????)',
+      adviceCropPlaceholder: '???. ????, ?????',
+      adviceStageLabel: '????? ???',
+      adviceStageUnknown: '?????????',
+      adviceStageSeedling: '?????',
+      adviceStageVegetative: '????????',
+      adviceStageFlowering: '???????',
+      adviceIntercropped: '????? ????',
+      adviceIntercropWarn: '????? ????: ???? ???? ???? ???????????. ???? ???????????? ?????????.',
+      adviceUnknownWarn: '????? ??? ?????????: ???????? ???? ???????. ???????? ????? ??? ?????????.',
+      adviceVerified: '??????????????',
+      adviceUnverified: '???????????????',
+      adviceMethod: '?????',
+      adviceProduct: '???????',
+      adviceDose: '??????',
+      adviceTiming: '???',
+      adviceSafety: '????????',
+      adviceSource: '???',
+      advicePpe: 'PPE: ???????? ??????? ??????, ???????, ????? ???? ????? ?????? ?????? ?????. ????? ??? ??????.',
+      adviceReadLabel: '??????? ????? ??? ??????. ????? ?????? ???????.',
+      adviceNoDetection: '????-????????? ?????? ???????? ????.',
+      speciesLabel: '????',
+      confidenceLabel: '???????',
+      droneTitle: '?????? ???????????',
+      droneSub: '????? ???? ?????? ????? ???? ???????????. ???????? ?????? ??? ?????? ???? ????? ???? ????? ?????????????.',
+      droneDisclaimer: '??????????? ????? - ?????? ????????? ????. ?????? ?????? ???????? ????.',
+      droneStart: '??????????? ???????',
+      dronePause: '?????',
+      droneReset: '??????????',
+      droneSpeed: '???',
+      droneAreaSprayed: '????????? ??????',
+      droneBlanket: '????? ??????? (????? ??????)',
+      droneSaved: '?????? ??????',
+      droneCells: '??????',
+      droneNoMap: '??????????? ????? ???? ??????? (??? 2) ????????????? ????????.',
+      droneComplete: '??????????? ????????????.'
     }
   };
   // -------------------- State --------------------
@@ -316,7 +356,12 @@
     markerLayer: null,
     pendingMarker: null,
     locationStatusKey: null,
-    locationStatusKind: 'neutral'
+    locationStatusKind: 'neutral',
+    adviceRows: [],
+    crop: localStorage.getItem(STORAGE_KEYS.crop) || '',
+    growthStage: localStorage.getItem(STORAGE_KEYS.growthStage) || 'unknown',
+    intercropped: localStorage.getItem(STORAGE_KEYS.intercropped) === '1',
+    drone: { running: false, paused: false, route: [], step: 0, visitedWeed: 0, totalWeed: 0, totalCells: 0, timer: null, speed: 2 }
   };
 
   // -------------------- DOM --------------------
@@ -365,6 +410,19 @@
   const syncConsentEl = $('syncConsent');
   const btnSyncSupabase = $('btnSyncSupabase');
   const syncStatus = $('syncStatus');
+  const cropInput = $('cropInput');
+  const growthStageEl = $('growthStage');
+  const intercroppedEl = $('intercropped');
+  const adviceWarnings = $('adviceWarnings');
+  const adviceContent = $('adviceContent');
+  const droneCanvas = $('droneCanvas');
+  const btnDroneStart = $('btnDroneStart');
+  const btnDroneReset = $('btnDroneReset');
+  const droneSpeedEl = $('droneSpeed');
+  const droneSprayedEl = $('droneSprayed');
+  const droneBlanketEl = $('droneBlanket');
+  const droneSavedEl = $('droneSaved');
+  const droneStatus = $('droneStatus');
 
   // -------------------- Utilities --------------------
   function t(key, vars) {
@@ -464,6 +522,131 @@
         if (Array.isArray(meta.classes) && meta.classes.length) state.modelMeta.classes = meta.classes;
       }
     } catch { /* use defaults */ }
+  }
+
+  async function loadAdvice() {
+    try {
+      const res = await fetch(ADVICE_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const rows = Array.isArray(data) ? data : (Array.isArray(data.rows) ? data.rows : []);
+      state.adviceRows = rows.filter(r => r && typeof r === 'object');
+    } catch { state.adviceRows = []; }
+  }
+
+  function normalize(s) { return String(s || '').trim().toLowerCase(); }
+
+  function adviceForSpecies(species) {
+    const crop = normalize(state.crop);
+    const stage = normalize(state.growthStage) || 'unknown';
+    const lang = state.lang;
+    return state.adviceRows.filter(r => {
+      if (!r.verified) return false;
+      if (normalize(r.language || lang) !== normalize(lang)) return false;
+      const rWeed = normalize(r.weed);
+      const sWeed = normalize(species);
+      if (!rWeed || !sWeed) return false;
+      if (!(rWeed === sWeed || rWeed.includes(sWeed) || sWeed.includes(rWeed))) return false;
+      const rCrop = normalize(r.crop);
+      if (crop && rCrop && rCrop !== crop) return false;
+      const rStage = normalize(r.growth_stage || r.growthStage);
+      if (stage !== 'unknown' && rStage && rStage !== stage && rStage !== 'any') return false;
+      return true;
+    });
+  }
+
+  function renderAdvice() {
+    if (!adviceWarnings || !adviceContent) return;
+    adviceWarnings.innerHTML = '';
+    const warnings = [];
+    if (state.intercropped) warnings.push({ cls: 'danger', text: t('adviceIntercropWarn') });
+    if (state.growthStage === 'unknown') warnings.push({ cls: '', text: t('adviceUnknownWarn') });
+    warnings.forEach(w => {
+      const div = document.createElement('div');
+      div.className = 'advice-warn' + (w.cls ? ' ' + w.cls : '');
+      div.textContent = w.text;
+      adviceWarnings.appendChild(div);
+    });
+
+    adviceContent.innerHTML = '';
+    if (!state.lastInference || !state.currentDetections.length) {
+      const p = document.createElement('p');
+      p.className = 'muted small';
+      p.textContent = t('adviceNoDetection');
+      adviceContent.appendChild(p);
+      return;
+    }
+
+    // unique species from detections
+    const seen = new Set();
+    const speciesList = [];
+    state.currentDetections.forEach(d => {
+      const name = d.label || 'Unknown';
+      const key = normalize(name);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const best = Math.max(...state.currentDetections.filter(x => normalize(x.label) === key).map(x => x.conf || 0), 0);
+      speciesList.push({ name, conf: best, isWeed: isWeedLabel(name) });
+    });
+
+    let anyVerified = false;
+    speciesList.forEach(sp => {
+      const card = document.createElement('div');
+      card.className = 'advice-card';
+      const rows = sp.isWeed ? adviceForSpecies(sp.name) : [];
+      const hasVerified = rows.length > 0;
+      if (hasVerified) anyVerified = true;
+      const pct = Math.round(sp.conf * 100);
+      card.innerHTML =
+        '<div class="advice-card-head">' +
+          '<div><p class="advice-species">' + escapeHtml(sp.name) + '</p>' +
+          '<div class="advice-meta">' + escapeHtml(t('speciesLabel')) + ' ? ' + escapeHtml(t('confidenceLabel')) + ': ' + pct + '%</div></div>' +
+          '<span class="advice-badge ' + (hasVerified ? 'ok' : 'no') + '">' + escapeHtml(hasVerified ? t('adviceVerified') : t('adviceUnverified')) + '</span>' +
+        '</div>';
+
+      if (!sp.isWeed) {
+        const p = document.createElement('p');
+        p.className = 'muted small';
+        p.textContent = t('verdictClear');
+        card.appendChild(p);
+      } else if (hasVerified) {
+        rows.slice(0, 2).forEach(r => {
+          const dl = document.createElement('dl');
+          dl.className = 'advice-dl';
+          const fields = [
+            [t('adviceMethod'), r.method],
+            [t('adviceProduct'), r.product],
+            [t('adviceDose'), r.dose],
+            [t('adviceTiming'), r.timing],
+            [t('adviceSafety'), r.safety_note || r.safetyNote],
+            [t('adviceSource'), r.source_link ? ('<a href="' + escapeHtml(r.source_link) + '" target="_blank" rel="noopener">' + escapeHtml(r.source_name || r.source_link) + '</a>') : (r.source_name || '')]
+          ];
+          fields.forEach(([k,v]) => {
+            if (!v) return;
+            const dt = document.createElement('dt'); dt.textContent = k;
+            const dd = document.createElement('dd');
+            if (String(v).includes('<a ')) dd.innerHTML = v; else dd.textContent = String(v);
+            dl.appendChild(dt); dl.appendChild(dd);
+          });
+          card.appendChild(dl);
+        });
+        const safe = document.createElement('div');
+        safe.className = 'advice-safe';
+        safe.innerHTML = '<strong>' + escapeHtml(t('adviceSafety')) + '</strong>' + escapeHtml(t('advicePpe')) + ' ' + escapeHtml(t('adviceReadLabel'));
+        card.appendChild(safe);
+      } else {
+        const manual = document.createElement('div');
+        manual.className = 'advice-manual';
+        manual.innerHTML = '<strong>' + escapeHtml(t('adviceNoVerified')) + '</strong><br>' + escapeHtml(t('adviceManualDefault')) +
+          '<div style="margin-top:8px">' + escapeHtml(t('advicePpe')) + '</div>';
+        card.appendChild(manual);
+      }
+      adviceContent.appendChild(card);
+    });
+
+    if (!anyVerified && speciesList.some(s => s.isWeed)) {
+      // global PPE note already per card; nothing extra
+    }
   }
 
   async function loadModel() {
@@ -762,12 +945,32 @@
     attachLiveLocationToScan();
     attachPendingLocationToScan();
     updateMapHint();
+    renderAdvice();
     btnSave.disabled = false;
     btnApplyToSection.disabled = false;
   }
 
-  function isWeedLabel(label) { return /weed/i.test(label); }
-  function isCropLabel(label) { return /crop/i.test(label); }
+  function isWeedLabel(label) {
+    const n = normalize(label);
+    if (!n) return false;
+    if (n === 'crop' || n === 'crops') return false;
+    if (n.includes('weed')) return true;
+    // species-model support: anything not explicitly crop is treated as weed/species
+    if (n === 'crop' || /^crop/.test(n)) return false;
+    // if model has explicit Crop class only, others are weeds/species
+    const classes = (state.modelMeta.classes || []).map(normalize);
+    if (classes.includes('crop') && !classes.includes(n)) return true;
+    return !isCropLabel(label);
+  }
+  function isCropLabel(label) {
+    const n = normalize(label);
+    if (!n) return false;
+    if (n === 'crop' || n === 'crops') return true;
+    // avoid classifying "cropweed" oddly; exact crop wins
+    const classes = (state.modelMeta.classes || []).map(normalize);
+    if (classes.includes('crop') && n === 'crop') return true;
+    return /^crop/i.test(String(label || '').trim());
+  }
 
   function setVerdict(kind, msg) {
     verdict.setAttribute('data-kind', kind);
@@ -823,7 +1026,7 @@
         const li = document.createElement('li');
         li.className = 'det-item';
         const isWeed = isWeedLabel(d.label);
-        const labelName = isWeed ? t('weed') : (isCropLabel(d.label) ? t('crop') : d.label);
+        const labelName = isCropLabel(d.label) ? t('crop') : (normalize(d.label) === 'weed' ? t('weed') : d.label);
         const pct = Math.round(d.conf * 100);
         li.innerHTML =
           '<div class="det-left">' +
@@ -874,7 +1077,7 @@
       ctx.strokeRect(x, y, w, h);
 
       // Label tag
-      const labelName = isWeed ? t('weed') : (isCropLabel(d.label) ? t('crop') : d.label);
+      const labelName = isCropLabel(d.label) ? t('crop') : (normalize(d.label) === 'weed' ? t('weed') : d.label);
       const text = labelName + ' ' + Math.round(d.conf * 100) + '%';
       ctx.font = '600 13px "Noto Sans", "Noto Sans Kannada", sans-serif';
       ctx.textBaseline = 'top';
@@ -1273,6 +1476,7 @@
     cell.ts = Date.now();
     saveMap();
     renderMap();
+    resetDroneSim(true);
   }
 
   function rebuildMap() {
@@ -1288,6 +1492,7 @@
     if (state.selectedSection > next.cells.length) state.selectedSection = 1;
     saveMap();
     renderMap();
+    resetDroneSim(true);
   }
 
   function clearMap() {
@@ -1295,6 +1500,7 @@
     state.selectedSection = 1;
     saveMap();
     renderMap();
+    resetDroneSim(true);
   }
 
   // -------------------- History --------------------
@@ -1378,6 +1584,220 @@
     updateMapHint();
     setSyncStatus(t('syncIdle'));
   }
+  // -------------------- Advice UI --------------------
+  function initAdviceUi() {
+    if (cropInput) cropInput.value = state.crop || '';
+    if (growthStageEl) growthStageEl.value = state.growthStage || 'unknown';
+    if (intercroppedEl) intercroppedEl.checked = !!state.intercropped;
+  }
+  function syncAdviceUi() {
+    if (cropInput && cropInput.value !== state.crop) cropInput.value = state.crop || '';
+    if (growthStageEl) growthStageEl.value = state.growthStage || 'unknown';
+    if (intercroppedEl) intercroppedEl.checked = !!state.intercropped;
+  }
+
+  // -------------------- Drone simulation --------------------
+  function getDroneCells() {
+    const rows = state.map.rows;
+    const cols = state.map.cols;
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = r * cols + c;
+        const cell = state.map.cells[idx];
+        const weed = !!(cell && cell.weedCount > 0);
+        cells.push({ r, c, weed, id: cell ? cell.id : idx + 1, weedCount: cell ? cell.weedCount : null });
+      }
+    }
+    return { rows, cols, cells };
+  }
+
+  function buildLawnMowerRoute(rows, cols) {
+    const route = [];
+    for (let r = 0; r < rows; r++) {
+      if (r % 2 === 0) {
+        for (let c = 0; c < cols; c++) route.push({ r, c });
+      } else {
+        for (let c = cols - 1; c >= 0; c--) route.push({ r, c });
+      }
+    }
+    return route;
+  }
+
+  function resetDroneSim(keepStatus) {
+    if (state.drone.timer) { clearTimeout(state.drone.timer); state.drone.timer = null; }
+    const grid = getDroneCells();
+    state.drone.running = false;
+    state.drone.paused = false;
+    state.drone.route = buildLawnMowerRoute(grid.rows, grid.cols);
+    state.drone.step = 0;
+    state.drone.visitedWeed = 0;
+    state.drone.totalWeed = grid.cells.filter(c => c.weed).length;
+    state.drone.totalCells = grid.cells.length;
+    state.drone.visited = new Set();
+    if (btnDroneStart) btnDroneStart.querySelector('span').textContent = t('droneStart');
+    updateDroneStats();
+    drawDrone();
+    if (droneStatus && !keepStatus) {
+      droneStatus.textContent = state.drone.totalWeed > 0 ? t('droneDisclaimer') : t('droneNoMap');
+    } else if (droneStatus && keepStatus) {
+      droneStatus.textContent = state.drone.totalWeed > 0 ? t('droneDisclaimer') : t('droneNoMap');
+    }
+  }
+
+  function updateDroneStats() {
+    const sprayed = state.drone.visitedWeed;
+    const total = state.drone.totalCells || 0;
+    const blanket = total;
+    const saved = blanket > 0 ? Math.max(0, Math.round(((blanket - sprayed) / blanket) * 100)) : 0;
+    if (droneSprayedEl) droneSprayedEl.textContent = sprayed + ' / ' + state.drone.totalWeed;
+    if (droneBlanketEl) droneBlanketEl.textContent = String(blanket);
+    if (droneSavedEl) droneSavedEl.textContent = saved + '%';
+  }
+
+  function drawDrone() {
+    if (!droneCanvas) return;
+    const ctx = droneCanvas.getContext('2d');
+    const W = droneCanvas.width;
+    const H = droneCanvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#e7efe0';
+    ctx.fillRect(0, 0, W, H);
+
+    const grid = getDroneCells();
+    const rows = grid.rows;
+    const cols = grid.cols;
+    const pad = 24;
+    const cellW = (W - pad * 2) / cols;
+    const cellH = (H - pad * 2) / rows;
+
+    // grid cells
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = r * cols + c;
+        const cell = grid.cells[idx];
+        const x = pad + c * cellW;
+        const y = pad + r * cellH;
+        const key = r + ',' + c;
+        const visited = state.drone.visited && state.drone.visited.has(key);
+        let fill = '#f6f1e8';
+        if (cell.weed) fill = '#f4cfc4';
+        else if (cell.weedCount === 0) fill = '#dceddf';
+        if (visited && cell.weed) fill = '#b7d7a8';
+        if (visited && !cell.weed) fill = '#eef3ea';
+        ctx.fillStyle = fill;
+        ctx.fillRect(x + 2, y + 2, cellW - 4, cellH - 4);
+        ctx.strokeStyle = 'rgba(90,74,58,0.25)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 2, y + 2, cellW - 4, cellH - 4);
+
+        // label
+        ctx.fillStyle = '#5a4a3a';
+        ctx.font = '12px "Noto Sans", sans-serif';
+        ctx.fillText(String(cell.id), x + 8, y + 16);
+        if (cell.weed) {
+          ctx.fillStyle = '#a8421d';
+          ctx.font = 'bold 12px "Noto Sans", sans-serif';
+          ctx.fillText('WEED', x + 8, y + cellH - 10);
+        }
+      }
+    }
+
+    // route line
+    if (state.drone.route && state.drone.route.length) {
+      ctx.strokeStyle = 'rgba(53,103,183,0.35)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      state.drone.route.forEach((p, i) => {
+        const x = pad + p.c * cellW + cellW / 2;
+        const y = pad + p.r * cellH + cellH / 2;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // drone
+    const pos = state.drone.route[Math.min(state.drone.step, state.drone.route.length - 1)] || { r: 0, c: 0 };
+    const dx = pad + pos.c * cellW + cellW / 2;
+    const dy = pad + pos.r * cellH + cellH / 2;
+    // spray effect
+    const key = pos.r + ',' + pos.c;
+    const curCell = grid.cells[pos.r * cols + pos.c];
+    if (state.drone.running && curCell && curCell.weed) {
+      ctx.fillStyle = 'rgba(126, 200, 80, 0.25)';
+      ctx.beginPath(); ctx.arc(dx, dy, Math.min(cellW, cellH) * 0.35, 0, Math.PI * 2); ctx.fill();
+    }
+    // drone body
+    ctx.fillStyle = '#2f5ea6';
+    ctx.beginPath(); ctx.arc(dx, dy, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = '#2f5ea6'; ctx.lineWidth = 2;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy]) => {
+      ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx + sx*20, dy + sy*20); ctx.stroke();
+      ctx.fillStyle = '#8ab4f8'; ctx.beginPath(); ctx.arc(dx + sx*20, dy + sy*20, 4, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('D', dx, dy);
+    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+  }
+
+  function stepDrone() {
+    if (!state.drone.running) return;
+    const grid = getDroneCells();
+    const route = state.drone.route;
+    if (state.drone.step >= route.length) {
+      finishDrone();
+      return;
+    }
+    const pos = route[state.drone.step];
+    const key = pos.r + ',' + pos.c;
+    if (!state.drone.visited.has(key)) {
+      state.drone.visited.add(key);
+      const cell = grid.cells[pos.r * grid.cols + pos.c];
+      if (cell && cell.weed) state.drone.visitedWeed += 1;
+    }
+    updateDroneStats();
+    drawDrone();
+    state.drone.step += 1;
+    if (state.drone.step >= route.length) {
+      finishDrone();
+      return;
+    }
+    const delay = Math.max(120, 700 - (state.drone.speed - 1) * 140);
+    state.drone.timer = setTimeout(stepDrone, delay);
+  }
+
+  function finishDrone() {
+    state.drone.running = false;
+    if (state.drone.timer) { clearTimeout(state.drone.timer); state.drone.timer = null; }
+    if (btnDroneStart) btnDroneStart.querySelector('span').textContent = t('droneStart');
+    if (droneStatus) droneStatus.textContent = t('droneComplete') + ' ' + t('droneDisclaimer');
+    drawDrone();
+  }
+
+  function toggleDroneSim() {
+    if (state.drone.running) {
+      // pause
+      state.drone.running = false;
+      if (state.drone.timer) { clearTimeout(state.drone.timer); state.drone.timer = null; }
+      if (btnDroneStart) btnDroneStart.querySelector('span').textContent = t('droneStart');
+      if (droneStatus) droneStatus.textContent = t('droneDisclaimer');
+      return;
+    }
+    // start or resume
+    if (state.drone.step >= state.drone.route.length) {
+      resetDroneSim(true);
+    }
+    state.drone.running = true;
+    if (btnDroneStart) btnDroneStart.querySelector('span').textContent = t('dronePause');
+    if (droneStatus) droneStatus.textContent = t('droneDisclaimer');
+    stepDrone();
+  }
+
   // -------------------- Actions --------------------
   function resetScan() {
     stopCamera();
@@ -1402,6 +1822,7 @@
     btnApplyToSection.disabled = true;
     showError('');
     updateMapHint();
+    renderAdvice();
   }
 
   function syncConfUi() {
@@ -1427,14 +1848,18 @@
     renderGeoMarkers();
     updateMapHint();
     updateSyncControls();
+    syncAdviceUi();
+    drawDrone();
     if (state.locationStatusKey) setLocationStatus(t(state.locationStatusKey), state.locationStatusKind, state.locationStatusKey);
     if (state.lastInference) {
       renderDetections(state.currentDetections);
       drawBoxes(state.currentDetections);
       updateVerdict(state.currentDetections, state.lastInference.weedCount, state.lastInference.avgConf);
+      renderAdvice();
     } else {
       setVerdict('neutral', t('verdictIdle'));
       renderDetections([]);
+      renderAdvice();
     }
     // keep model status text in sync
     if (state.session) setModelStatus('ready', t('modelReady'));
@@ -1474,6 +1899,12 @@
     confSlider.addEventListener('input', onConfChange);
     mapRows.addEventListener('change', rebuildMap);
     mapCols.addEventListener('change', rebuildMap);
+    if (cropInput) cropInput.addEventListener('input', () => { state.crop = cropInput.value.trim(); localStorage.setItem(STORAGE_KEYS.crop, state.crop); renderAdvice(); });
+    if (growthStageEl) growthStageEl.addEventListener('change', () => { state.growthStage = growthStageEl.value; localStorage.setItem(STORAGE_KEYS.growthStage, state.growthStage); renderAdvice(); });
+    if (intercroppedEl) intercroppedEl.addEventListener('change', () => { state.intercropped = intercroppedEl.checked; localStorage.setItem(STORAGE_KEYS.intercropped, state.intercropped ? '1' : '0'); renderAdvice(); });
+    if (btnDroneStart) btnDroneStart.addEventListener('click', toggleDroneSim);
+    if (btnDroneReset) btnDroneReset.addEventListener('click', resetDroneSim);
+    if (droneSpeedEl) droneSpeedEl.addEventListener('input', () => { state.drone.speed = parseInt(droneSpeedEl.value, 10) || 2; });
     langToggle.addEventListener('click', toggleLang);
 
     // Mobile nav
@@ -1502,6 +1933,7 @@
     applyI18n();
     syncConfUi();
     bindEvents();
+    initAdviceUi();
     renderMap();
     renderHistory();
     renderDetections([]);
@@ -1510,6 +1942,8 @@
     initSupabaseUi();
     updateMapHint();
     setVerdict('neutral', t('verdictIdle'));
+    renderAdvice();
+    resetDroneSim();
 
     // Unregister any old service worker from previous PWA version
     if ('serviceWorker' in navigator) {
@@ -1518,6 +1952,7 @@
       }).catch(() => {});
     }
 
+    loadAdvice().then(() => { renderAdvice(); });
     try {
       await loadModel();
     } catch (err) {
