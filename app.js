@@ -46,6 +46,7 @@
       heroPoint2: 'Works on phone',
       heroPoint3: 'English & Kannada',
       mockLabel: 'Photo scan',
+      heroFieldAlt: 'Isometric 3D farm soil with rows of broad dark green crops and spiky yellow-green weeds; green Crop 92% and red Weed 86% detection boxes.',
       weedsFound: 'Weeds found',
       cropsFound: 'Crops found',
       safetyBanner: 'This tool helps you spot weeds in a photo. It can make mistakes. <strong>Always check your field yourself before taking any action.</strong> No herbicide or chemical advice is given.',
@@ -231,6 +232,7 @@
       heroPoint2: 'ಫೋನ್‍ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
       heroPoint3: 'ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ',
       mockLabel: 'ಫೋಟೋ ಪರಿಶೀಲನೆ',
+      heroFieldAlt: 'ಅಗಲವಾದ ಗಾಢ ಹಸಿರು ಎಲೆಯ ಬೆಳೆಗಳ ಸಾಲುಗಳು ಮತ್ತು ಮುಳ್ಳಿನ ಹಳದಿ-ಹಸಿರು ಕಳೆಗಳಿರುವ 3D ಹೊಲದ ಚಿತ್ರ; ಹಸಿರು "Crop 92%" ಮತ್ತು ಕೆಂಪು "Weed 86%" ಪತ್ತೆ ಪೆಟ್ಟಿಗೆಗಳು.',
       weedsFound: 'ಕಂಡುಬಂದ ಕಳೆಗಳು',
       cropsFound: 'ಕಂಡುಬಂದ ಬೆಳೆಗಳು',
       safetyBanner: 'ಈ ಸಾಧನವು ಫೋಟೋದಲ್ಲಿ ಕಳೆಗಳನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ತಪ್ಪು ಮಾಡಬಹುದು. <strong>ಯಾವುದೇ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ನಿಮ್ಮ ಹೊಲವನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ.</strong> ಯಾವುದೇ ಗೊಬ್ಬರ/ರಾಸಾಯನಿಕ ಸಲಹೆ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
@@ -508,6 +510,9 @@
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      el.alt = t(el.getAttribute('data-i18n-alt'));
     });
     langLabel.textContent = state.lang === 'kn' ? 'ಕನ್ನಡ' : 'English';
   }

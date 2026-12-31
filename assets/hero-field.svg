@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="heroFieldTitle">
+  <title id="heroFieldTitle">3D isometric field with rows of crops and weeds</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef6e8"/>
+      <stop offset="0.55" stop-color="#d7e9ca"/>
+      <stop offset="1" stop-color="#c2dab4"/>
+    </linearGradient>
+    <linearGradient id="soilTop" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#b49467"/>
+      <stop offset="0.55" stop-color="#99774d"/>
+      <stop offset="1" stop-color="#7d5e3b"/>
+    </linearGradient>
+    <linearGradient id="soilLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d5e3b"/>
+      <stop offset="1" stop-color="#4f3a23"/>
+    </linearGradient>
+    <linearGradient id="soilRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#695036"/>
+      <stop offset="1" stop-color="#3d2c1a"/>
+    </linearGradient>
+    <linearGradient id="cropDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a7d42"/>
+      <stop offset="1" stop-color="#144a28"/>
+    </linearGradient>
+    <linearGradient id="cropMid" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#47a652"/>
+      <stop offset="1" stop-color="#1c6234"/>
+    </linearGradient>
+    <linearGradient id="cropLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79c95e"/>
+      <stop offset="1" stop-color="#318745"/>
+    </linearGradient>
+    <linearGradient id="weedLeaf" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#dfe06a"/>
+      <stop offset="0.5" stop-color="#b5be3e"/>
+      <stop offset="1" stop-color="#7c8c24"/>
+    </linearGradient>
+    <filter id="softBlur" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="boxShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1a2b18" flood-opacity="0.32"/>
+    </filter>
+    <clipPath id="topClip">
+      <polygon points="38,119 200,44 362,119 200,194"/>
+    </clipPath>
+
+    <g id="crop-plant">
+      <ellipse cx="0" cy="2" rx="24" ry="8" fill="#3b2b18" opacity="0.28"/>
+      <path d="M0 0 C-15 -7 -26 -22 -22 -38 C-10 -35 -3 -19 0 0Z" fill="url(#cropDark)"/>
+      <path d="M0 0 C15 -7 26 -22 22 -38 C10 -35 3 -19 0 0Z" fill="url(#cropDark)"/>
+      <path d="M0 0 C-8 -15 -10 -34 0 -52 C10 -34 8 -15 0 0Z" fill="url(#cropMid)"/>
+      <path d="M0 -2 C-14 -9 -23 -23 -16 -34 C-6 -29 -2 -14 0 -2Z" fill="url(#cropLight)"/>
+      <path d="M0 -2 C14 -9 23 -23 16 -34 C6 -29 2 -14 0 -2Z" fill="url(#cropLight)"/>
+      <path d="M0 -4 C-2 -19 -2 -34 0 -47" fill="none" stroke="#c8ea9a" stroke-width="1.4" opacity="0.7"/>
+      <path d="M-2 -16 L-12 -26 M2 -16 L12 -26" fill="none" stroke="#b4df8a" stroke-width="1" opacity="0.55"/>
+    </g>
+
+    <g id="weed-plant">
+      <ellipse cx="0" cy="2" rx="15" ry="5" fill="#3b2b18" opacity="0.26"/>
+      <path d="M0 0 C-5 -14 -13 -31 -18 -56 C-9 -45 -4 -27 0 -7Z" fill="url(#weedLeaf)" stroke="#758522" stroke-width="0.7"/>
+      <path d="M0 0 C2 -18 4 -40 1 -62 C8 -44 8 -22 3 -4Z" fill="url(#weedLeaf)" stroke="#758522" stroke-width="0.7"/>
+      <path d="M0 0 C6 -13 15 -28 21 -50 C14 -42 6 -23 2 -5Z" fill="url(#weedLeaf)" stroke="#758522" stroke-width="0.7"/>
+      <path d="M-3 -12 L-14 -22 L-9 -22 L-17 -34 L-7 -27 M4 -14 L14 -26 L9 -25 L15 -37 L7 -29" fill="none" stroke="#a9b433" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M1 -4 C2 -22 3 -40 1 -55" fill="none" stroke="#f2f29a" stroke-width="1.1" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="228" rx="148" ry="18" fill="#2b3b1f" opacity="0.24" filter="url(#softBlur)"/>
+
+  <polygon points="38,119 200,194 200,228 38,153" fill="url(#soilLeft)"/>
+  <polygon points="200,194 362,119 362,153 200,228" fill="url(#soilRight)"/>
+  <path d="M38 136 L200 211 L362 136 M38 146 L200 221 L362 146" fill="none" stroke="#3b2a19" stroke-width="1.2" opacity="0.35"/>
+  <path d="M38 119 L200 194 L362 119" fill="none" stroke="#c9ab7f" stroke-width="2" opacity="0.7"/>
+
+  <polygon points="38,119 200,44 362,119 200,194" fill="url(#soilTop)"/>
+  <g clip-path="url(#topClip)">
+    <path d="M57.4 128 L219.4 53 M112.5 153.5 L274.5 78.5 M167.6 179 L329.6 104" stroke="#5b4229" stroke-width="13" opacity="0.28"/>
+    <path d="M61 126 L223 51 M116 151.5 L278 76.5 M171 177 L333 102" stroke="#c6a67a" stroke-width="2" opacity="0.4"/>
+    <g fill="#5a432a" opacity="0.32">
+      <ellipse cx="105" cy="121" rx="2.2" ry="1.1"/><ellipse cx="140" cy="107" rx="1.6" ry="0.9"/>
+      <ellipse cx="184" cy="117" rx="2.4" ry="1.1"/><ellipse cx="223" cy="98" rx="1.8" ry="0.9"/>
+      <ellipse cx="256" cy="111" rx="2" ry="1"/><ellipse cx="291" cy="99" rx="1.7" ry="0.8"/>
+      <ellipse cx="132" cy="152" rx="2" ry="1"/><ellipse cx="176" cy="140" rx="2.3" ry="1.1"/>
+      <ellipse cx="214" cy="156" rx="1.6" ry="0.8"/><ellipse cx="262" cy="140" rx="2" ry="1"/>
+      <ellipse cx="306" cy="125" rx="1.8" ry="0.9"/><ellipse cx="170" cy="169" rx="2.1" ry="1"/>
+      <ellipse cx="222" cy="174" rx="1.7" ry="0.8"/><ellipse cx="271" cy="158" rx="2.2" ry="1"/>
+    </g>
+  </g>
+
+  <use href="#crop-plant" transform="translate(203,60) scale(0.92)"/>
+  <use href="#weed-plant" transform="translate(208,84) scale(0.92)"/>
+  <use href="#crop-plant" transform="translate(119,99) scale(0.93)"/>
+  <use href="#weed-plant" transform="translate(166,103) scale(1)"/>
+  <use href="#crop-plant" transform="translate(281,112) scale(1)"/>
+  <use href="#crop-plant" transform="translate(77,119) scale(0.9)"/>
+  <use href="#crop-plant" transform="translate(115,144) scale(0.95)"/>
+  <use href="#crop-plant" transform="translate(197,150) scale(0.92)"/>
+  <use href="#crop-plant" transform="translate(154,170) scale(0.97)"/>
+
+  <g filter="url(#boxShadow)">
+    <rect x="145" y="38" width="46" height="65" rx="5" fill="#e05a2b" fill-opacity="0.1" stroke="#e05a2b" stroke-width="3"/>
+    <rect x="145" y="14" width="86" height="23" rx="5" fill="#e05a2b"/>
+    <text x="188" y="30" text-anchor="middle" fill="#fff" font-family="Noto Sans, Noto Sans Kannada, Nirmala UI, sans-serif" font-size="14" font-weight="700">Weed 86%</text>
+
+    <rect x="255" y="58" width="52" height="60" rx="5" fill="#2f9a57" fill-opacity="0.1" stroke="#2f9a57" stroke-width="3"/>
+    <rect x="255" y="34" width="86" height="23" rx="5" fill="#2f9a57"/>
+    <text x="298" y="50" text-anchor="middle" fill="#fff" font-family="Noto Sans, Noto Sans Kannada, Nirmala UI, sans-serif" font-size="14" font-weight="700">Crop 92%</text>
+  </g>
+</svg>
