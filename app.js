@@ -18,7 +18,9 @@
     locations: 'sawd_locations',
     supabaseUrl: 'sawd_supabase_url',
     supabaseAnonKey: 'sawd_supabase_anon_key',
-    syncConsent: 'sawd_sync_consent'
+    syncConsent: 'sawd_sync_consent',
+    growthStage: 'sawd_growth_stage',
+    intercropped: 'sawd_intercropped'
   };
 
   // -------------------- i18n --------------------
@@ -26,6 +28,15 @@
     en: {
       appName: 'Smart AI Weed Detector',
       tagline: 'For Chamarajanagar & Mysore farmers',
+      langAlt: '/ ಕನ್ನಡ',
+      navHome: 'Home',
+      navDetect: 'Detect',
+      navMap: 'Location map',
+      navDrone: 'Drone simulation',
+      navAbout: 'About Project',
+      navContact: 'Contact',
+      navMenu: 'Open menu',
+      langToggleLabel: 'Switch language',
       heroEyebrow: 'On-device AI for farmers',
       heroTitle: 'Smart AI Weed Detector',
       heroSub: 'Take or upload a field photo to spot likely weeds.',
@@ -34,6 +45,9 @@
       heroPoint1: 'Free to use',
       heroPoint2: 'Works on phone',
       heroPoint3: 'English & Kannada',
+      mockLabel: 'Photo scan',
+      weedsFound: 'Weeds found',
+      cropsFound: 'Crops found',
       safetyBanner: 'This tool helps you spot weeds in a photo. It can make mistakes. <strong>Always check your field yourself before taking any action.</strong> No herbicide or chemical advice is given.',
       step1: 'Step 1',
       detectorTitle: 'Scan a plant photo',
@@ -49,8 +63,6 @@
       stopCamera: 'Stop camera',
       uploadPhoto: 'Upload photo',
       cameraHelp: 'Camera needs HTTPS and your permission. If it doesn\'t open, use "Upload photo".',
-      weedsFound: 'Weeds found',
-      cropsFound: 'Crops found',
       avgConfidence: 'Avg. confidence',
       verdictIdle: 'Upload or capture a photo to start.',
       verdictClear: 'No weeds detected. Still check the field yourself — the model can miss small weeds.',
@@ -64,6 +76,26 @@
       noDetections: 'No plants detected above the confidence threshold.',
       saveResult: 'Save to history',
       retake: 'Clear / retake',
+      adviceTitle: 'Advice (demo)',
+      advicePrototypeNote: 'Prototype guidance only',
+      adviceStageLabel: 'Growth stage',
+      adviceStageUnknown: 'Unknown',
+      adviceStageSeedling: 'Seedling',
+      adviceStageVegetative: 'Vegetative',
+      adviceStageFlowering: 'Flowering',
+      adviceIntercropped: 'Intercropped field',
+      adviceNoDetection: 'Run a scan to see advice.',
+      adviceAskCloser: 'Nothing was detected. Please take a closer, clearer photo and scan again.',
+      adviceZero: 'No weeds detected. Check again in 7 days.',
+      adviceLow: 'Remove by hand and watch that area.',
+      adviceMed: 'Hand weed or hoe soon, before the weeds set seed.',
+      adviceHigh: 'Weed this section first and consult the local KVK.',
+      adviceTipsLabel: 'Tips for your field',
+      adviceStageTipUnknown: 'Select the crop\'s growth stage for a matching tip.',
+      adviceStageTipSeedling: 'Seedling stage: small weeds are easy to pull by hand; take care not to disturb the crop roots.',
+      adviceStageTipVegetative: 'Vegetative stage: remove weeds before they grow big and take water and nutrients from the crop.',
+      adviceStageTipFlowering: 'Flowering stage: pull weeds gently by hand without disturbing the crop.',
+      adviceIntercropTip: 'Intercropped field: remove weeds by hand between rows so the other crop is not damaged.',
       step2: 'Step 2',
       mapTitle: 'Field map',
       mapSub: 'Mark each section of your field. Tap a section, then scan a photo for it. Colours show weed level.',
@@ -78,40 +110,11 @@
       applyToSection: 'Apply current result to section',
       clearMap: 'Clear map',
       mapNote: 'Map is saved on this device.',
-      step3: 'Step 3',
-      historyTitle: 'Scan history',
-      historySub: 'Saved on this device only. Useful to track a field over time.',
-      clearHistory: 'Clear history',
-      noHistory: 'No saved scans yet.',
-      aboutTitle: 'How it works & limits',
-      aboutHowTitle: 'On your device',
-      aboutHowBody: 'The photo is analyzed in your browser using an AI model (YOLOv8n). Your photo is not uploaded to a server by this app.',
-      aboutLimitsTitle: 'Limitations',
-      aboutLimitsBody: 'The model was trained on a small dataset (about 400 images). It may miss weeds or confuse crops and weeds, especially in different crops, growth stages, light, or camera angles. A "not sure" result means you should retake a closer, clearer photo.',
-      aboutSafetyTitle: 'Safety',
-      aboutSafetyBody: 'Results are for guidance only. Always confirm in the field. This app does not recommend herbicides or chemicals. For treatment decisions, consult your local agriculture officer / KVK.',
-      footerModel: 'Model:',
-      footerCredit: 'Built for farmers in Chamarajanagar & Mysore. Runs on-device — no paid API.',
-      weed: 'Weed',
-      crop: 'Crop',
       section: 'Section',
       notScanned: 'Not scanned',
       weedsLabel: 'weeds',
       cropsLabel: 'crops',
-      saved: 'Saved',
-      justNow: 'Just now',
-      camNotSupported: 'Camera is not supported in this browser. Please use "Upload photo".',
-      camPermission: 'Camera permission was denied. You can allow camera in your browser settings, or use "Upload photo".',
-      camNotFound: 'No camera found on this device. Please use "Upload photo".',
-      camHttps: 'Camera needs a secure connection (HTTPS). Open the GitHub Pages link, or use "Upload photo".',
-      camError: 'Could not open the camera. Please use "Upload photo".',
-      modelLoadError: 'Could not load the AI model. Check your connection and reload the page. If you run this locally, use a local web server (see README).',
-      invalidImage: 'Could not read this image. Please try another photo.',
-      loadImageFirst: 'Please capture or upload a photo first.',
-      nothingToSave: 'Run a detection first, then save.',
-      navMap: 'Location map',
       step3: 'Step 3',
-      step4: 'Step 4',
       liveMapTitle: 'Location map',
       liveMapSub: 'OpenStreetMap shows saved scans. Live location is requested only when you tap Start.',
       startLocation: 'Start live location',
@@ -155,21 +158,81 @@
       syncing: 'Syncing…',
       syncDone: 'Synced {n} saved scan locations.',
       syncFailed: 'Sync failed. Your device history is still safe.',
+      step4: 'Step 4',
+      historyTitle: 'Scan history',
+      historySub: 'Saved on this device only. Useful to track a field over time.',
       deleteHistory: 'Delete history',
+      noHistory: 'No saved scans yet.',
+      saved: 'Saved',
+      justNow: 'Just now',
       deleteHistoryConfirm: 'Delete saved history and all saved map locations from this device?',
-      historyDeleted: 'History and saved locations deleted.'
+      historyDeleted: 'History and saved locations deleted.',
+      droneTitle: 'Drone simulation',
+      droneSub: 'Simulation based on your field map. The virtual drone follows a lawn-mower route and sprays only weed-marked cells.',
+      droneDisclaimer: 'Simulation only - not for real flights. No real drone control.',
+      droneStart: 'Start simulation',
+      dronePause: 'Pause',
+      droneReset: 'Reset',
+      droneSpeed: 'Speed',
+      droneAreaSprayed: 'Area sprayed',
+      droneBlanket: 'Blanket spraying (all cells)',
+      droneSaved: 'Estimated saving',
+      droneCells: 'cells',
+      droneNoMap: 'Scan and apply results to the field map (Step 2) to run the simulation.',
+      droneComplete: 'Simulation complete.',
+      aboutTitle: 'How it works & limits',
+      aboutHowTitle: 'On your device',
+      aboutHowBody: 'The photo is analyzed in your browser using an AI model (YOLOv8n). Your photo is not uploaded to a server by this app.',
+      aboutLimitsTitle: 'Limitations',
+      aboutLimitsBody: 'The model was trained on a small dataset (about 400 images). It may miss weeds or confuse crops and weeds, especially in different crops, growth stages, light, or camera angles. A "not sure" result means you should retake a closer, clearer photo.',
+      aboutSafetyTitle: 'Safety',
+      aboutSafetyBody: 'Results are for guidance only. Always confirm in the field. This app does not recommend herbicides or chemicals. For treatment decisions, consult your local agriculture officer / KVK.',
+      contactEyebrow: 'Contact',
+      contactTitle: 'Get in touch',
+      contactSub: 'Have feedback, field photos to test, or want to improve this project for local farmers? Reach out.',
+      contactProjectTitle: 'Project',
+      contactProjectArea: 'Chamarajanagar & Mysore, Karnataka',
+      contactGithubTitle: 'GitHub',
+      contactGithubSub: 'Report issues or suggest improvements.',
+      contactNoteTitle: 'For farmers',
+      contactNoteBody: 'For crop treatment decisions, please confirm results in the field and consult your local agriculture officer or KVK.',
+      footerModel: 'Model:',
+      footerCredit: 'Built for farmers in Chamarajanagar & Mysore. Runs on-device — no paid API.',
+      weed: 'Weed',
+      crop: 'Crop',
+      camNotSupported: 'Camera is not supported in this browser. Please use "Upload photo".',
+      camPermission: 'Camera permission was denied. You can allow camera in your browser settings, or use "Upload photo".',
+      camNotFound: 'No camera found on this device. Please use "Upload photo".',
+      camHttps: 'Camera needs a secure connection (HTTPS). Open the GitHub Pages link, or use "Upload photo".',
+      camError: 'Could not open the camera. Please use "Upload photo".',
+      modelLoadError: 'Could not load the AI model. Check your connection and reload the page. If you run this locally, use a local web server (see README).',
+      invalidImage: 'Could not read this image. Please try another photo.',
+      loadImageFirst: 'Please capture or upload a photo first.',
+      nothingToSave: 'Run a detection first, then save.'
     },
     kn: {
-      appName: '???????? AI ??? ?????',
-      tagline: '????????? ????? ?????? ???????',
-      heroEyebrow: '????????? ????????? AI',
-      heroTitle: '???????? AI ??? ?????',
-      heroSub: '???? ???? ???????????? ???? ???????? ????, ???????? ????????? ????????.',
-      heroCta: '????? ??????????',
-      heroCta2: '??? ???? ???? ?????????',
-      heroPoint1: '???????? ????',
-      heroPoint2: '?????????? ???? ?????????',
-      heroPoint3: 'English ????? ?????',
+      appName: 'ಸ್ಮಾರ್ಟ್ AI ಕಳೆ ಪತ್ತೆಕಾರಕ',
+      tagline: 'ಚಾಮರಾಜನಗರ ಮತ್ತು ಮೈಸೂರು ರೈತರಿಗಾಗಿ',
+      langAlt: '/ English',
+      navHome: 'ಮುಖಪುಟ',
+      navDetect: 'ಪರಿಶೀಲಿಸಿ',
+      navMap: 'ಸ್ಥಳ ನಕ್ಷೆ',
+      navDrone: 'ಡ್ರೋನ್ ಪ್ರದರ್ಶನ',
+      navAbout: 'ಯೋಜನೆಯ ಬಗ್ಗೆ',
+      navContact: 'ಸಂಪರ್ಕ',
+      navMenu: 'ಮೆನು ತೆರೆಯಿರಿ',
+      langToggleLabel: 'ಭಾಷೆ ಬದಲಾಯಿಸಿ',
+      heroEyebrow: 'ರೈತರಿಗೆ ಸಾಧನದಲ್ಲೇ AI',
+      heroTitle: 'ಸ್ಮಾರ್ಟ್ AI ಕಳೆ ಪತ್ತೆಕಾರಕ',
+      heroSub: 'ಹೊಲದ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಅಪ್‍ಲೋಡ್ ಮಾಡಿ; ಕಳೆಗಳನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
+      heroCta: 'ಪರಿಶೀಲನೆ ಪ್ರಾರಂಭಿಸಿ',
+      heroCta2: 'ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+      heroPoint1: 'ಉಚಿತವಾಗಿ ಬಳಸಬಹುದು',
+      heroPoint2: 'ಫೋನ್‍ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ',
+      heroPoint3: 'ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ',
+      mockLabel: 'ಫೋಟೋ ಪರಿಶೀಲನೆ',
+      weedsFound: 'ಕಂಡುಬಂದ ಕಳೆಗಳು',
+      cropsFound: 'ಕಂಡುಬಂದ ಬೆಳೆಗಳು',
       safetyBanner: 'ಈ ಸಾಧನವು ಫೋಟೋದಲ್ಲಿ ಕಳೆಗಳನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ತಪ್ಪು ಮಾಡಬಹುದು. <strong>ಯಾವುದೇ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ನಿಮ್ಮ ಹೊಲವನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ.</strong> ಯಾವುದೇ ಗೊಬ್ಬರ/ರಾಸಾಯನಿಕ ಸಲಹೆ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
       step1: 'ಹಂತ 1',
       detectorTitle: 'ಸಸ್ಯದ ಫೋಟೋ ಪರಿಶೀಲಿಸಿ',
@@ -178,20 +241,18 @@
       modelReady: 'AI ಮಾದರಿ ಸಿದ್ಧವಾಗಿದೆ',
       modelError: 'ಮಾದರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ',
       placeholderTitle: 'ಫೋಟೋ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ',
-      placeholderSub: 'ಕ್ಯಾಮೆರಾ ಬಳಸಿ ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
+      placeholderSub: 'ಕ್ಯಾಮೆರಾ ಬಳಸಿ ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಮಾಡಿ',
       analyzing: 'ಫೋಟೋ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',
       openCamera: 'ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ',
       capture: 'ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ',
       stopCamera: 'ಕ್ಯಾಮೆರಾ ನಿಲ್ಲಿಸಿ',
-      uploadPhoto: 'ಫೋಟೋ ಅಪ್‌ಲೋಡ್',
-      cameraHelp: 'ಕ್ಯಾಮೆರಾಗೆ HTTPS ಮತ್ತು ನಿಮ್ಮ ಅನುಮತಿ ಬೇಕು. ತೆರೆಯದಿದ್ದರೆ, "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      weedsFound: 'ಕಂಡುಬಂದ ಕಳೆಗಳು',
-      cropsFound: 'ಕಂಡುಬಂದ ಬೆಳೆಗಳು',
+      uploadPhoto: 'ಫೋಟೋ ಅಪ್‍ಲೋಡ್',
+      cameraHelp: 'ಕ್ಯಾಮೆರಾಗೆ HTTPS ಮತ್ತು ನಿಮ್ಮ ಅನುಮತಿ ಬೇಕು. ತೆರೆಯದಿದ್ದರೆ, "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
       avgConfidence: 'ಸರಾಸರಿ ನಂಬಿಕೆ',
-      verdictIdle: 'ಪ್ರಾರಂಭಿಸಲು ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ತೆಗೆದುಕೊಳ್ಳಿ.',
+      verdictIdle: 'ಪ್ರಾರಂಭಿಸಲು ಫೋಟೋ ಅಪ್‍ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ತೆಗೆದುಕೊಳ್ಳಿ.',
       verdictClear: 'ಕಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಆದರೂ ಹೊಲವನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ — ಮಾದರಿ ಸಣ್ಣ ಕಳೆಗಳನ್ನು ಬಿಡಬಹುದು.',
       verdictWeeds: '{n} ಕಳೆ(ಗಳು) ಕಂಡುಬಂದಿವೆ. ಯಾವುದೇ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಹೊಲದಲ್ಲಿ ಈ ಸ್ಥಳಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
-      verdictUnsure: 'ಖಚಿತವಿಲ್ಲ. ಫೋಟೋ अस्पಷ್ಟವಾಗಿರಬಹುದು, ದೂರದಿಂದ ಇರಬಹುದು, ಅಥವಾ ಮಾದರಿ ಕಲಿತ ಚಿತ್ರಗಳಿಗೆ ಭಿನ್ನವಾಗಿರಬಹುದು. ದಯವಿಟ್ಟು ಹತ್ತಿರದಿಂದ, ಸ್ಪಷ್ಟ ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ.',
+      verdictUnsure: 'ಖಚಿತವಿಲ್ಲ. ಫೋಟೋ ಅಸ್ಪಷ್ಟವಾಗಿರಬಹುದು, ದೂರದಿಂದ ಇರಬಹುದು, ಅಥವಾ ಮಾದರಿ ಕಲಿತ ಚಿತ್ರಗಳಿಗೆ ಭಿನ್ನವಾಗಿರಬಹುದು. ದಯವಿಟ್ಟು ಹತ್ತಿರದಿಂದ, ಸ್ಪಷ್ಟ ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ.',
       verdictError: 'ಈ ಫೋಟೋವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಬೇರೆ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.',
       confLabel: 'ನಂಬಿಕೆ ಮಿತಿ',
       confHint: 'ಕಡಿಮೆ ಮಿತಿ ಹೆಚ್ಚು ಗುರುತುಗಳನ್ನು ತೋರಿಸುತ್ತದೆ (ತಪ್ಪುಗಳೂ ಇರಬಹುದು). ಹೆಚ್ಚು ಮಿತಿ ಕೇವಲ ಖಚಿತವಾದವುಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.',
@@ -200,6 +261,26 @@
       noDetections: 'ನಂಬಿಕೆ ಮಿತಿಗಿಂತ ಮೇಲೆ ಯಾವುದೇ ಸಸ್ಯಗಳು ಕಂಡುಬಂದಿಲ್ಲ.',
       saveResult: 'ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಸಿ',
       retake: 'ಅಳಿಸಿ / ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಿ',
+      adviceTitle: 'ಸಲಹೆ (ಪ್ರದರ್ಶನ)',
+      advicePrototypeNote: 'ಪ್ರದರ್ಶನಕ್ಕ ಮಾತ್ರದ ಸಲಹೆ',
+      adviceStageLabel: 'ಬೆಳೆಯ ಹಂತ',
+      adviceStageUnknown: 'ಗೊತ್ತಿಲ್ಲ',
+      adviceStageSeedling: 'ಮೊಳಕೆ',
+      adviceStageVegetative: 'ಬೆಳವಣಿಗೆ',
+      adviceStageFlowering: 'ಹೂವು / ಹಣ್ಣು',
+      adviceIntercropped: 'ಮಿಶ್ರ ಬೆಳೆಯ ಹೊಲ',
+      adviceNoDetection: 'ಸಲಹೆ ನೋಡಲು ಮೊದಲು ಫೋಟೋ ಪರಿಶೀಲಿಸಿ.',
+      adviceAskCloser: 'ಏನೂ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಹತ್ತಿರದಿಂದ, ಸ್ಪಷ್ಟವಾಗಿ ಮತ್ತೆ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ.',
+      adviceZero: 'ಕಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. 7 ದಿನಗಳ ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.',
+      adviceLow: '1–2 ಕಳೆಗಳನ್ನು ಕೈಯಿಂದ ತೆಗೆದು ಆ ಜಾಗವನ್ನು ಗಮನಿಸಿ.',
+      adviceMed: 'ಬೇಗ ಕೈಯಿಂದ ಅಥವಾ ಕುಂಟೆಯಿಂದ ಕಳೆ ತೆಗೆಯಿರಿ; ಕಳೆಗಳು ಬೀಜ ಬಿಡುವ ಮುನ್ನ ತೆಗೆಯಿರಿ.',
+      adviceHigh: 'ಈ ಭಾಗವನ್ನು ಮೊದಲು ಕಳೆ ತೆಗೆಯಿರಿ ಮತ್ತು ಸ್ಥಳೀಯ KVK ಅನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+      adviceTipsLabel: 'ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಸಣ್ಣ ಸಲಹೆಗಳು',
+      adviceStageTipUnknown: 'ಸರಿಯಾದ ಸಲಹೆ ಪಡೆಯಲು ಬೆಳೆಯ ಹಂತವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.',
+      adviceStageTipSeedling: 'ಮೊಳಕೆ ಹಂತ: ಸಣ್ಣ ಕಳೆಗಳನ್ನು ಕೈಯಿಂದ ಎಳೆಯಬಹುದು; ಬೆಳೆಯ ಬೇರುಗಳಿಗೆ ತೊಂದರೆ ಮಾಡಬೇಡಿ.',
+      adviceStageTipVegetative: 'ಬೆಳವಣಿಗೆ ಹಂತ: ಕಳೆಗಳು ದೊಡ್ಡದಾಗಿ ನೀರು ಮತ್ತು ಪೋಷಕಾಂಶಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುವ ಮುನ್ನ ತೆಗೆಯಿರಿ.',
+      adviceStageTipFlowering: 'ಹೂವು ಹಂತ: ಬೆಳೆಗೆ ತೊಂದರೆಯಾಗದಂತೆ ಕಳೆಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಕೈಯಿಂದ ತೆಗೆಯಿರಿ.',
+      adviceIntercropTip: 'ಮಿಶ್ರ ಬೆಳೆ: ಇತರ ಬೆಳೆಗೆ ಹಾನಿಯಾಗದಂತೆ ಸಾಲುಗಳ ನಡುವೆ ಕೈಯಿಂದ ಕಳೆ ತೆಗೆಯಿರಿ.',
       step2: 'ಹಂತ 2',
       mapTitle: 'ಹೊಲ ನಕ್ಷೆ',
       mapSub: 'ನಿಮ್ಮ ಹೊಲದ ಪ್ರತಿಯೊಂದು ಭಾಗವನ್ನು ಗುರುತಿಸಿ. ಒಂದು ಭಾಗವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಫೋಟೋ ಪರಿಶೀಲಿಸಿ. ಬಣ್ಣಗಳು ಕಳೆ ಮಟ್ಟವನ್ನು ತೋರಿಸುತ್ತವೆ.',
@@ -214,51 +295,11 @@
       applyToSection: 'ಈ ಫಲಿತಾಂಶವನ್ನು ಭಾಗಕ್ಕೆ ಅನ್ವಯಿಸಿ',
       clearMap: 'ನಕ್ಷೆ ಅಳಿಸಿ',
       mapNote: 'ನಕ್ಷೆ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.',
-      step3: 'ಹಂತ 3',
-      historyTitle: 'ಪರಿಶೀಲನೆ ಇತಿಹಾಸ',
-      historySub: 'ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಹೊಲವನ್ನು ಕಾಲಾನಂತರದಲ್ಲಿ ಗಮನಿಸಲು ಉಪಯುಕ್ತ.',
-      clearHistory: 'ಇತಿಹಾಸ ಅಳಿಸಿ',
-      noHistory: 'ಇನ್ನೂ ಉಳಿಸಿದ ಪರಿಶೀಲನೆಗಳಿಲ್ಲ.',
-      aboutTitle: 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಮಿತಿಗಳು',
-      aboutHowTitle: 'ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ',
-      aboutHowBody: 'ಫೋಟೋವನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ AI ಮಾದರಿ (YOLOv8n) ಬಳಸಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಸರ್ವರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.',
-      aboutLimitsTitle: 'ಮಿತಿಗಳು',
-      aboutLimitsBody: 'ಈ ಮಾದರಿಯನ್ನು ಸಣ್ಣ ಡೇಟಾಸೆಟ್‌ನಲ್ಲಿ (ಸುಮಾರು 400 ಚಿತ್ರಗಳು) ತರಬೇತಿ ಮಾಡಲಾಗಿದೆ. ವಿಭಿನ್ನ ಬೆಳೆಗಳು, ಬೆಳವಣಿಗೆ ಹಂತಗಳು, ಬೆಳಕು ಅಥವಾ ಕ್ಯಾಮೆರಾ ಕೋನಗಳಲ್ಲಿ ಇದು ಕಳೆಗಳನ್ನು ತಪ್ಪಿಸಬಹುದು ಅಥವಾ ಬೆಳೆ/ಕಳೆಗಳನ್ನು ಗೊಂದಲಗೊಳಿಸಬಹುದು. "ಖಚಿತವಿಲ್ಲ" ಎಂದರೆ ಹತ್ತಿರದಿಂದ ಸ್ಪಷ್ಟ ಫೋಟೋ ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಿ.',
-      aboutSafetyTitle: 'ಸುರಕ್ಷತೆ',
-      aboutSafetyBody: 'ಫಲಿತಾಂಶಗಳು ಮಾರ್ಗದರ್ಶನಕ್ಕೆ ಮಾತ್ರ. ಯಾವಾಗಲೂ ಹೊಲದಲ್ಲಿ ಖಚಿತಪಡಿಸಿ. ಈ ಅಪ್ಲಿಕೇಶನ್ ಗೊಬ್ಬರಗಳು ಅಥವಾ ರಾಸಾಯನಿಕಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ. ಚಿಕಿತ್ಸೆಯ ನಿರ್ಧಾರಗಳಿಗೆ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿ / KVK ಅನ್ನು ಸಂಪರ್ಕಿಸಿ.',
-      footerModel: 'ಮಾದರಿ:',
-            footerCredit: '????????? ????? ?????? ????????? ?????????????. ????????????? ??????????????????? ? ????? API ????.',
-      aboutEyebrow: '?????? ?????',
-      aboutLead: '???????? AI ??? ????? ?????? ?????? ??????? ???? ???? ???? ???? ????????? ??? ????????? ???? ????? ??? ???? ??????????.',
-      contactEyebrow: '??????',
-      contactTitle: '?????????',
-      contactSub: '???????????, ?????????? ???? ???????, ???? ?????? ????????? ? ?????????? ????????? ????????? ?????????.',
-      contactProjectTitle: '?????',
-      contactProjectArea: '????????? ????? ??????, ???????',
-      contactGithubTitle: 'GitHub',
-      contactGithubSub: '???????????? ???? ???? ???? ????????????? ??????.',
-      contactNoteTitle: '?????????',
-      contactNoteBody: '???? ????????? ????????????, ???????? ????????????? ???????? ????????? ????? ????? ?????? ???? ??????? ???? KVK ????? ?????????.',
-      weed: 'ಕಳೆ',
-      crop: 'ಬೆಳೆ',
       section: 'ಭಾಗ',
       notScanned: 'ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ',
       weedsLabel: 'ಕಳೆಗಳು',
       cropsLabel: 'ಬೆಳೆಗಳು',
-      saved: 'ಉಳಿಸಲಾಗಿದೆ',
-      justNow: 'ಈಗಲೇ',
-      camNotSupported: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಬೆಂಬಲಿತವಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      camPermission: 'ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ, ಅಥವಾ "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      camNotFound: 'ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      camHttps: 'ಕ್ಯಾಮೆರಾಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ (HTTPS) ಬೇಕು. GitHub Pages ಲಿಂಕ್ ತೆರೆಯಿರಿ, ಅಥವಾ "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      camError: 'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‌ಲೋಡ್" ಬಳಸಿ.',
-      modelLoadError: 'AI ಮಾದರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ. ಸ್ಥಳೀಯವಾಗಿ ಚಾಲನೆ ಮಾಡುತ್ತಿದ್ದರೆ, ಸ್ಥಳೀಯ ವೆಬ್ ಸರ್ವರ್ ಬಳಸಿ (README ನೋಡಿ).',
-      invalidImage: 'ಈ ಚಿತ್ರವನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಬೇರೆ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.',
-      loadImageFirst: 'ದಯವಿಟ್ಟು ಮೊದಲು ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
-      nothingToSave: 'ಮೊದಲು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಉಳಿಸಿ.',
-      navMap: 'ಸ್ಥಳ ನಕ್ಷೆ',
       step3: 'ಹಂತ 3',
-      step4: 'ಹಂತ 4',
       liveMapTitle: 'ಸ್ಥಳ ನಕ್ಷೆ',
       liveMapSub: 'ಉಳಿಸಿದ ಪರಿಶೀಲನೆಗಳನ್ನು OpenStreetMap ತೋರಿಸುತ್ತದೆ. ನೀವು Start ಒತ್ತಿದಾಗ ಮಾತ್ರ ಲೈವ್ ಸ್ಥಳ ಕೇಳಲಾಗುತ್ತದೆ.',
       startLocation: 'ಲೈವ್ ಸ್ಥಳ ಪ್ರಾರಂಭಿಸಿ',
@@ -302,49 +343,57 @@
       syncing: 'ಸಿಂಕ್ ಆಗುತ್ತಿದೆ…',
       syncDone: '{n} ಉಳಿಸಿದ ಪರಿಶೀಲನೆ ಸ್ಥಳಗಳು ಸಿಂಕ್ ಆದವು.',
       syncFailed: 'ಸಿಂಕ್ ವಿಫಲವಾಯಿತು. ಸಾಧನದ ಇತಿಹಾಸ ಸುರಕ್ಷಿತವಾಗಿದೆ.',
+      step4: 'ಹಂತ 4',
+      historyTitle: 'ಪರಿಶೀಲನೆ ಇತಿಹಾಸ',
+      historySub: 'ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಹೊಲವನ್ನು ಕಾಲಾನಂತರದಲ್ಲಿ ಗಮನಿಸಲು ಉಪಯುಕ್ತ.',
       deleteHistory: 'ಇತಿಹಾಸ ಅಳಿಸಿ',
+      noHistory: 'ಇನ್ನೂ ಉಳಿಸಿದ ಪರಿಶೀಲನೆಗಳಿಲ್ಲ.',
+      saved: 'ಉಳಿಸಲಾಗಿದೆ',
+      justNow: 'ಈಗಲೇ',
       deleteHistoryConfirm: 'ಈ ಸಾಧನದಲ್ಲಿರುವ ಉಳಿಸಿದ ಇತಿಹಾಸ ಮತ್ತು ನಕ್ಷೆ ಸ್ಥಳಗಳನ್ನು ಅಳಿಸುವುದೇ?',
       historyDeleted: 'ಇತಿಹಾಸ ಮತ್ತು ಉಳಿಸಿದ ಸ್ಥಳಗಳು ಅಳಿಸಲಾಗಿದೆ.',
-      navDrone: '?????? ???????????',
-      adviceTitle: '???? (???????????? ?????)',
-      adviceNoVerified: '?????????? ???? ????. ????? ???? ???????????? ?????????',
-      adviceManualDefault: '???????? ????: ?????????? ?????? ???? ?????????? ?????? ??? ????????.',
-      adviceCropLabel: '???? (??????)',
-      adviceCropPlaceholder: '???. ????, ?????',
-      adviceStageLabel: '????? ???',
-      adviceStageUnknown: '?????????',
-      adviceStageSeedling: '?????',
-      adviceStageVegetative: '????????',
-      adviceStageFlowering: '???????',
-      adviceIntercropped: '????? ????',
-      adviceIntercropWarn: '????? ????: ???? ???? ???? ???????????. ???? ???????????? ?????????.',
-      adviceUnknownWarn: '????? ??? ?????????: ???????? ???? ???????. ???????? ????? ??? ?????????.',
-      adviceVerified: '??????????????',
-      adviceUnverified: '???????????????',
-      adviceMethod: '?????',
-      adviceProduct: '???????',
-      adviceDose: '??????',
-      adviceTiming: '???',
-      adviceSafety: '????????',
-      adviceSource: '???',
-      advicePpe: 'PPE: ???????? ??????? ??????, ???????, ????? ???? ????? ?????? ?????? ?????. ????? ??? ??????.',
-      adviceReadLabel: '??????? ????? ??? ??????. ????? ?????? ???????.',
-      adviceNoDetection: '????-????????? ?????? ???????? ????.',
-      speciesLabel: '????',
-      confidenceLabel: '???????',
-      droneTitle: '?????? ???????????',
-      droneSub: '????? ???? ?????? ????? ???? ???????????. ???????? ?????? ??? ?????? ???? ????? ???? ????? ?????????????.',
-      droneDisclaimer: '??????????? ????? - ?????? ????????? ????. ?????? ?????? ???????? ????.',
-      droneStart: '??????????? ???????',
-      dronePause: '?????',
-      droneReset: '??????????',
-      droneSpeed: '???',
-      droneAreaSprayed: '????????? ??????',
-      droneBlanket: '????? ??????? (????? ??????)',
-      droneSaved: '?????? ??????',
-      droneCells: '??????',
-      droneNoMap: '??????????? ????? ???? ??????? (??? 2) ????????????? ????????.',
-      droneComplete: '??????????? ????????????.'
+      droneTitle: 'ಡ್ರೋನ್ ಪ್ರದರ್ಶನ',
+      droneSub: 'ನಿಮ್ಮ ಹೊಲ ನಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಪ್ರದರ್ಶನ. ಕಾಲ್ಪನಿಕ ಡ್ರೋನ್ ಸಾಲುಗಳಂತೆ ಹೋಗಿ ಕಳೆ ಗುರುತಿಸಿದ ಭಾಗಗಳಿಗೆ ಮಾತ್ರ ಸಿಂಪಡಿಸುತ್ತದೆ.',
+      droneDisclaimer: 'ಪ್ರದರ್ಶನಕ್ಕ ಮಾತ್ರ - ನಿಜವಾದ ಹಾರಾಟಕ್ಕಲ್ಲ. ನಿಜವಾದ ಡ್ರೋನ್ ನಿಯಂತ್ರಣವಿಲ್ಲ.',
+      droneStart: 'ಪ್ರದರ್ಶನ ಪ್ರಾರಂಭಿಸಿ',
+      dronePause: 'ನಿಲ್ಲಿಸಿ',
+      droneReset: 'ಮರುಹೊಂದಿಸಿ',
+      droneSpeed: 'ವೇಗ',
+      droneAreaSprayed: 'ಸಿಂಪಡಿಸಿದ ಭಾಗ',
+      droneBlanket: 'ಎಲ್ಲ ಭಾಗಗಳಿಗೂ ಸಿಂಪಡಿಸುವುದು',
+      droneSaved: 'ಅಂದಾಜು ಉಳಿತಾಯ',
+      droneCells: 'ಭಾಗಗಳು',
+      droneNoMap: 'ಪ್ರದರ್ಶನ ನಡೆಸಲು ಫೋಟೋ ಪರಿಶೀಲಿಸಿ, ಫಲಿತಾಂಶವನ್ನು ಹೊಲ ನಕ್ಷೆಗೆ (ಹಂತ 2) ಅನ್ವಯಿಸಿ.',
+      droneComplete: 'ಪ್ರದರ್ಶನ ಮುಗಿಯಿತು.',
+      aboutTitle: 'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಮಿತಿಗಳು',
+      aboutHowTitle: 'ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ',
+      aboutHowBody: 'ಫೋಟೋವನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‍ನಲ್ಲೇ AI ಮಾದರಿ (YOLOv8n) ಬಳಸಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಈ ಅಪ್ಲಿಕೇಶನ್ ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಸರ್ವರ್‍ಗೆ ಅಪ್‍ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.',
+      aboutLimitsTitle: 'ಮಿತಿಗಳು',
+      aboutLimitsBody: 'ಈ ಮಾದರಿಯನ್ನು ಸಣ್ಣ ಡೇಟಾಸೆಟ್‍ನಲ್ಲಿ (ಸುಮಾರು 400 ಚಿತ್ರಗಳು) ತರಬೇತಿ ಮಾಡಲಾಗಿದೆ. ವಿಭಿನ್ನ ಬೆಳೆಗಳು, ಬೆಳವಣಿಗೆ ಹಂತಗಳು, ಬೆಳಕು ಅಥವಾ ಕ್ಯಾಮೆರಾ ಕೋನಗಳಲ್ಲಿ ಇದು ಕಳೆಗಳನ್ನು ತಪ್ಪಿಸಬಹುದು ಅಥವಾ ಬೆಳೆ/ಕಳೆಗಳನ್ನು ಗೊಂದಲಗೊಳಿಸಬಹುದು. "ಖಚಿತವಿಲ್ಲ" ಎಂದರೆ ಹತ್ತಿರದಿಂದ ಸ್ಪಷ್ಟ ಫೋಟೋ ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಿ.',
+      aboutSafetyTitle: 'ಸುರಕ್ಷತೆ',
+      aboutSafetyBody: 'ಫಲಿತಾಂಶಗಳು ಮಾರ್ಗದರ್ಶನಕ್ಕೆ ಮಾತ್ರ. ಯಾವಾಗಲೂ ಹೊಲದಲ್ಲಿ ಖಚಿತಪಡಿಸಿ. ಈ ಅಪ್ಲಿಕೇಶನ್ ಗೊಬ್ಬರಗಳು ಅಥವಾ ರಾಸಾಯನಿಕಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ. ಚಿಕಿತ್ಸೆಯ ನಿರ್ಧಾರಗಳಿಗೆ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿ / KVK ಅನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+      contactEyebrow: 'ಸಂಪರ್ಕ',
+      contactTitle: 'ಸಂಪರ್ಕಿಸಿ',
+      contactSub: 'ಪ್ರತಿಕ್ರಿಯೆ, ಹೊಲದ ಫೋಟೋಗಳು ಅಥವಾ ಸ್ಥಳೀಯ ರೈತರಿಗೆ ಸುಧಾರಣೆಗಳಿದ್ದರೆ ನಮಗೆ ತಿಳಿಸಿ.',
+      contactProjectTitle: 'ಯೋಜನೆ',
+      contactProjectArea: 'ಚಾಮರಾಜನಗರ ಮತ್ತು ಮೈಸೂರು, ಕರ್ನಾಟಕ',
+      contactGithubTitle: 'GitHub',
+      contactGithubSub: 'ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ ಅಥವಾ ಸುಧಾರಣೆ ಸೂಚಿಸಿ.',
+      contactNoteTitle: 'ರೈತರಿಗೆ',
+      contactNoteBody: 'ಬೆಳೆ ಚಿಕಿತ್ಸೆಯ ನಿರ್ಧಾರಗಳಿಗೆ ಫಲಿತಾಂಶವನ್ನು ಹೊಲದಲ್ಲಿ ಖಚಿತಪಡಿಸಿ, ಸ್ಥಳೀಯ ಕೃಷಿ ಅಧಿಕಾರಿ ಅಥವಾ KVK ಅನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+      footerModel: 'ಮಾದರಿ:',
+      footerCredit: 'ಚಾಮರಾಜನಗರ ಮತ್ತು ಮೈಸೂರು ರೈತರಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಫೋನ್‍ನಲ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತದೆ — ಪಾವತಿಸಿದ API ಇಲ್ಲ.',
+      weed: 'ಕಳೆ',
+      crop: 'ಬೆಳೆ',
+      camNotSupported: 'ಈ ಬ್ರೌಸರ್‍ನಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಬೆಂಬಲಿತವಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
+      camPermission: 'ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‍ಗಳಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ, ಅಥವಾ "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
+      camNotFound: 'ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
+      camHttps: 'ಕ್ಯಾಮೆರಾಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ (HTTPS) ಬೇಕು. GitHub Pages ಲಿಂಕ್ ತೆರೆಯಿರಿ, ಅಥವಾ "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
+      camError: 'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು "ಫೋಟೋ ಅಪ್‍ಲೋಡ್" ಬಳಸಿ.',
+      modelLoadError: 'AI ಮಾದರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ. ಸ್ಥಳೀಯವಾಗಿ ಚಾಲನೆ ಮಾಡುತ್ತಿದ್ದರೆ, ಸ್ಥಳೀಯ ವೆಬ್ ಸರ್ವರ್ ಬಳಸಿ (README ನೋಡಿ).',
+      invalidImage: 'ಈ ಚಿತ್ರವನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಬೇರೆ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.',
+      loadImageFirst: 'ದಯವಿಟ್ಟು ಮೊದಲು ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಅಪ್‍ಲೋಡ್ ಮಾಡಿ.',
+      nothingToSave: 'ಮೊದಲು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಉಳಿಸಿ.'
     }
   };
   // -------------------- State --------------------
@@ -373,8 +422,6 @@
     pendingMarker: null,
     locationStatusKey: null,
     locationStatusKind: 'neutral',
-    adviceRows: [],
-    crop: localStorage.getItem(STORAGE_KEYS.crop) || '',
     growthStage: localStorage.getItem(STORAGE_KEYS.growthStage) || 'unknown',
     intercropped: localStorage.getItem(STORAGE_KEYS.intercropped) === '1',
     drone: { running: false, paused: false, route: [], step: 0, visitedWeed: 0, totalWeed: 0, totalCells: 0, timer: null, speed: 2 }
@@ -426,10 +473,8 @@
   const syncConsentEl = $('syncConsent');
   const btnSyncSupabase = $('btnSyncSupabase');
   const syncStatus = $('syncStatus');
-  const cropInput = $('cropInput');
   const growthStageEl = $('growthStage');
   const intercroppedEl = $('intercropped');
-  const adviceWarnings = $('adviceWarnings');
   const adviceContent = $('adviceContent');
   const droneCanvas = $('droneCanvas');
   const btnDroneStart = $('btnDroneStart');
@@ -460,6 +505,9 @@
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
     langLabel.textContent = state.lang === 'kn' ? 'ಕನ್ನಡ' : 'English';
   }
@@ -540,52 +588,21 @@
     } catch { /* use defaults */ }
   }
 
-  async function loadAdvice() {
-    try {
-      const res = await fetch(ADVICE_URL, { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const rows = Array.isArray(data) ? data : (Array.isArray(data.rows) ? data.rows : []);
-      state.adviceRows = rows.filter(r => r && typeof r === 'object');
-    } catch { state.adviceRows = []; }
-  }
-
   function normalize(s) { return String(s || '').trim().toLowerCase(); }
 
-  function adviceForSpecies(species) {
-    const crop = normalize(state.crop);
-    const stage = normalize(state.growthStage) || 'unknown';
-    const lang = state.lang;
-    return state.adviceRows.filter(r => {
-      if (!r.verified) return false;
-      if (normalize(r.language || lang) !== normalize(lang)) return false;
-      const rWeed = normalize(r.weed);
-      const sWeed = normalize(species);
-      if (!rWeed || !sWeed) return false;
-      if (!(rWeed === sWeed || rWeed.includes(sWeed) || sWeed.includes(rWeed))) return false;
-      const rCrop = normalize(r.crop);
-      if (crop && rCrop && rCrop !== crop) return false;
-      const rStage = normalize(r.growth_stage || r.growthStage);
-      if (stage !== 'unknown' && rStage && rStage !== stage && rStage !== 'any') return false;
-      return true;
-    });
+  function adviceMessageKey(weedCount, hasDetections) {
+    if (!hasDetections) return 'adviceAskCloser';
+    if (weedCount === 0) return 'adviceZero';
+    if (weedCount <= 2) return 'adviceLow';
+    if (weedCount <= 5) return 'adviceMed';
+    return 'adviceHigh';
   }
 
   function renderAdvice() {
-    if (!adviceWarnings || !adviceContent) return;
-    adviceWarnings.innerHTML = '';
-    const warnings = [];
-    if (state.intercropped) warnings.push({ cls: 'danger', text: t('adviceIntercropWarn') });
-    if (state.growthStage === 'unknown') warnings.push({ cls: '', text: t('adviceUnknownWarn') });
-    warnings.forEach(w => {
-      const div = document.createElement('div');
-      div.className = 'advice-warn' + (w.cls ? ' ' + w.cls : '');
-      div.textContent = w.text;
-      adviceWarnings.appendChild(div);
-    });
-
+    if (!adviceContent) return;
     adviceContent.innerHTML = '';
-    if (!state.lastInference || !state.currentDetections.length) {
+
+    if (!state.lastInference || !state.rawOutput) {
       const p = document.createElement('p');
       p.className = 'muted small';
       p.textContent = t('adviceNoDetection');
@@ -593,76 +610,38 @@
       return;
     }
 
-    // unique species from detections
-    const seen = new Set();
-    const speciesList = [];
-    state.currentDetections.forEach(d => {
-      const name = d.label || 'Unknown';
-      const key = normalize(name);
-      if (seen.has(key)) return;
-      seen.add(key);
-      const best = Math.max(...state.currentDetections.filter(x => normalize(x.label) === key).map(x => x.conf || 0), 0);
-      speciesList.push({ name, conf: best, isWeed: isWeedLabel(name) });
+    const hasDetections = state.currentDetections.length > 0;
+    const weedCount = state.lastInference.weedCount || 0;
+    const card = document.createElement('div');
+    card.className = 'advice-card';
+    const main = document.createElement('p');
+    main.className = 'advice-main';
+    main.textContent = t(adviceMessageKey(weedCount, hasDetections));
+    card.appendChild(main);
+    adviceContent.appendChild(card);
+
+    if (!hasDetections) return;
+
+    const stage = ['seedling', 'vegetative', 'flowering'].includes(state.growthStage)
+      ? state.growthStage.charAt(0).toUpperCase() + state.growthStage.slice(1)
+      : 'Unknown';
+    const tips = [t('adviceStageTip' + stage)];
+    if (state.intercropped) tips.push(t('adviceIntercropTip'));
+
+    const tipsBox = document.createElement('div');
+    tipsBox.className = 'advice-tips';
+    const title = document.createElement('p');
+    title.className = 'advice-tips-title';
+    title.textContent = t('adviceTipsLabel');
+    tipsBox.appendChild(title);
+    const ul = document.createElement('ul');
+    tips.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
     });
-
-    let anyVerified = false;
-    speciesList.forEach(sp => {
-      const card = document.createElement('div');
-      card.className = 'advice-card';
-      const rows = sp.isWeed ? adviceForSpecies(sp.name) : [];
-      const hasVerified = rows.length > 0;
-      if (hasVerified) anyVerified = true;
-      const pct = Math.round(sp.conf * 100);
-      card.innerHTML =
-        '<div class="advice-card-head">' +
-          '<div><p class="advice-species">' + escapeHtml(sp.name) + '</p>' +
-          '<div class="advice-meta">' + escapeHtml(t('speciesLabel')) + ' ? ' + escapeHtml(t('confidenceLabel')) + ': ' + pct + '%</div></div>' +
-          '<span class="advice-badge ' + (hasVerified ? 'ok' : 'no') + '">' + escapeHtml(hasVerified ? t('adviceVerified') : t('adviceUnverified')) + '</span>' +
-        '</div>';
-
-      if (!sp.isWeed) {
-        const p = document.createElement('p');
-        p.className = 'muted small';
-        p.textContent = t('verdictClear');
-        card.appendChild(p);
-      } else if (hasVerified) {
-        rows.slice(0, 2).forEach(r => {
-          const dl = document.createElement('dl');
-          dl.className = 'advice-dl';
-          const fields = [
-            [t('adviceMethod'), r.method],
-            [t('adviceProduct'), r.product],
-            [t('adviceDose'), r.dose],
-            [t('adviceTiming'), r.timing],
-            [t('adviceSafety'), r.safety_note || r.safetyNote],
-            [t('adviceSource'), r.source_link ? ('<a href="' + escapeHtml(r.source_link) + '" target="_blank" rel="noopener">' + escapeHtml(r.source_name || r.source_link) + '</a>') : (r.source_name || '')]
-          ];
-          fields.forEach(([k,v]) => {
-            if (!v) return;
-            const dt = document.createElement('dt'); dt.textContent = k;
-            const dd = document.createElement('dd');
-            if (String(v).includes('<a ')) dd.innerHTML = v; else dd.textContent = String(v);
-            dl.appendChild(dt); dl.appendChild(dd);
-          });
-          card.appendChild(dl);
-        });
-        const safe = document.createElement('div');
-        safe.className = 'advice-safe';
-        safe.innerHTML = '<strong>' + escapeHtml(t('adviceSafety')) + '</strong>' + escapeHtml(t('advicePpe')) + ' ' + escapeHtml(t('adviceReadLabel'));
-        card.appendChild(safe);
-      } else {
-        const manual = document.createElement('div');
-        manual.className = 'advice-manual';
-        manual.innerHTML = '<strong>' + escapeHtml(t('adviceNoVerified')) + '</strong><br>' + escapeHtml(t('adviceManualDefault')) +
-          '<div style="margin-top:8px">' + escapeHtml(t('advicePpe')) + '</div>';
-        card.appendChild(manual);
-      }
-      adviceContent.appendChild(card);
-    });
-
-    if (!anyVerified && speciesList.some(s => s.isWeed)) {
-      // global PPE note already per card; nothing extra
-    }
+    tipsBox.appendChild(ul);
+    adviceContent.appendChild(tipsBox);
   }
 
   async function loadModel() {
@@ -1095,7 +1074,7 @@
       // Label tag
       const labelName = isCropLabel(d.label) ? t('crop') : (normalize(d.label) === 'weed' ? t('weed') : d.label);
       const text = labelName + ' ' + Math.round(d.conf * 100) + '%';
-      ctx.font = '600 13px "Noto Sans", "Noto Sans Kannada", sans-serif';
+      ctx.font = '600 13px "Noto Sans", "Noto Sans Kannada", "Nirmala UI", "Kannada Sangam MN", sans-serif';
       ctx.textBaseline = 'top';
       const padX = 6;
       const padY = 4;
@@ -1602,12 +1581,6 @@
   }
   // -------------------- Advice UI --------------------
   function initAdviceUi() {
-    if (cropInput) cropInput.value = state.crop || '';
-    if (growthStageEl) growthStageEl.value = state.growthStage || 'unknown';
-    if (intercroppedEl) intercroppedEl.checked = !!state.intercropped;
-  }
-  function syncAdviceUi() {
-    if (cropInput && cropInput.value !== state.crop) cropInput.value = state.crop || '';
     if (growthStageEl) growthStageEl.value = state.growthStage || 'unknown';
     if (intercroppedEl) intercroppedEl.checked = !!state.intercropped;
   }
@@ -1709,11 +1682,11 @@
 
         // label
         ctx.fillStyle = '#5a4a3a';
-        ctx.font = '12px "Noto Sans", sans-serif';
+        ctx.font = '12px "Noto Sans", "Noto Sans Kannada", "Nirmala UI", "Kannada Sangam MN", sans-serif';
         ctx.fillText(String(cell.id), x + 8, y + 16);
         if (cell.weed) {
           ctx.fillStyle = '#a8421d';
-          ctx.font = 'bold 12px "Noto Sans", sans-serif';
+          ctx.font = 'bold 12px "Noto Sans", "Noto Sans Kannada", "Nirmala UI", "Kannada Sangam MN", sans-serif';
           ctx.fillText('WEED', x + 8, y + cellH - 10);
         }
       }
@@ -1864,8 +1837,9 @@
     renderGeoMarkers();
     updateMapHint();
     updateSyncControls();
-    syncAdviceUi();
     drawDrone();
+    if (btnDroneStart) btnDroneStart.querySelector('span').textContent = t(state.drone.running ? 'dronePause' : 'droneStart');
+    if (droneStatus) droneStatus.textContent = state.drone.totalWeed > 0 ? t('droneDisclaimer') : t('droneNoMap');
     if (state.locationStatusKey) setLocationStatus(t(state.locationStatusKey), state.locationStatusKind, state.locationStatusKey);
     if (state.lastInference) {
       renderDetections(state.currentDetections);
@@ -1915,7 +1889,6 @@
     confSlider.addEventListener('input', onConfChange);
     mapRows.addEventListener('change', rebuildMap);
     mapCols.addEventListener('change', rebuildMap);
-    if (cropInput) cropInput.addEventListener('input', () => { state.crop = cropInput.value.trim(); localStorage.setItem(STORAGE_KEYS.crop, state.crop); renderAdvice(); });
     if (growthStageEl) growthStageEl.addEventListener('change', () => { state.growthStage = growthStageEl.value; localStorage.setItem(STORAGE_KEYS.growthStage, state.growthStage); renderAdvice(); });
     if (intercroppedEl) intercroppedEl.addEventListener('change', () => { state.intercropped = intercroppedEl.checked; localStorage.setItem(STORAGE_KEYS.intercropped, state.intercropped ? '1' : '0'); renderAdvice(); });
     if (btnDroneStart) btnDroneStart.addEventListener('click', toggleDroneSim);
@@ -1968,7 +1941,6 @@
       }).catch(() => {});
     }
 
-    loadAdvice().then(() => { renderAdvice(); });
     try {
       await loadModel();
     } catch (err) {

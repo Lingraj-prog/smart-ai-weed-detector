@@ -31,7 +31,7 @@
         </div>
       </a>
 
-      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n-aria="navMenu" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
 
@@ -45,9 +45,9 @@
       </nav>
 
       <div class="header-actions">
-        <button id="langToggle" class="chip chip-lang" type="button" aria-label="Switch language">
+        <button id="langToggle" class="chip chip-lang" type="button" data-i18n-aria="langToggleLabel" aria-label="Switch language">
           <span class="lang-active" id="langLabel">English</span>
-          <span class="lang-alt">/ ?????</span>
+          <span class="lang-alt" data-i18n="langAlt">/ ಕನ್ನಡ</span>
         </button>
       </div>
     </div>
@@ -184,19 +184,11 @@
           </div>
 
           <div class="advice-block" id="adviceBlock">
-            <h2 class="block-title" data-i18n="adviceTitle">Advice (verified only)</h2>
+            <div class="advice-head">
+              <h2 class="block-title" data-i18n="adviceTitle">Advice (demo)</h2>
+              <span class="advice-tag" data-i18n="advicePrototypeNote">Prototype guidance only</span>
+            </div>
             <div class="advice-controls">
-              <label class="advice-field">
-                <span data-i18n="adviceCropLabel">Crop (optional)</span>
-                <input id="cropInput" type="text" list="cropList" data-i18n-placeholder="adviceCropPlaceholder" placeholder="e.g. Ragi, Sugarcane">
-                <datalist id="cropList">
-                  <option value="Ragi"></option>
-                  <option value="Sugarcane"></option>
-                  <option value="Maize"></option>
-                  <option value="Paddy"></option>
-                  <option value="Cotton"></option>
-                </datalist>
-              </label>
               <label class="advice-field">
                 <span data-i18n="adviceStageLabel">Growth stage</span>
                 <select id="growthStage">
@@ -211,9 +203,8 @@
                 <span data-i18n="adviceIntercropped">Intercropped field</span>
               </label>
             </div>
-            <div id="adviceWarnings" class="advice-warnings" aria-live="polite"></div>
             <div id="adviceContent" class="advice-content" aria-live="polite">
-              <p class="muted small" data-i18n="adviceNoDetection">Run a scan to see species-specific advice.</p>
+              <p class="muted small" data-i18n="adviceNoDetection">Run a scan to see advice.</p>
             </div>
           </div>
 
@@ -403,7 +394,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p><span data-i18n="footerModel">Model:</span> <a href="https://huggingface.co/Skriller0208/Crop-Weed-Classifier" target="_blank" rel="noopener">Skriller0208/Crop-Weed-Classifier</a> (YOLOv8n, AGPL-3.0).</p>
-      <p data-i18n="footerCredit">Built for farmers in Chamarajanagar &amp; Mysore. Runs in your browser ? no paid API.</p>
+      <p data-i18n="footerCredit">Built for farmers in Chamarajanagar &amp; Mysore. Runs on-device — no paid API.</p>
     </div>
   </footer>
 
