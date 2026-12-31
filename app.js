@@ -20,7 +20,8 @@
     supabaseAnonKey: 'sawd_supabase_anon_key',
     syncConsent: 'sawd_sync_consent',
     growthStage: 'sawd_growth_stage',
-    intercropped: 'sawd_intercropped'
+    intercropped: 'sawd_intercropped',
+    theme: 'sawd_theme'
   };
 
   // -------------------- i18n --------------------
@@ -37,6 +38,15 @@
       navContact: 'Contact',
       navMenu: 'Open menu',
       langToggleLabel: 'Switch language',
+      themeToDark: 'Switch to dark mode',
+      themeToLight: 'Switch to light mode',
+      heroSliderLabel: 'Field photo examples',
+      heroPrev: 'Previous slide',
+      heroNext: 'Next slide',
+      heroDotsLabel: 'Choose slide',
+      heroSlide1: 'Slide 1 of 3: 3D field illustration',
+      heroSlide2: 'Slide 2 of 3: sample field photo',
+      heroSlide3: 'Slide 3 of 3: sample field photo',
       heroEyebrow: 'On-device AI for farmers',
       heroTitle: 'Smart AI Weed Detector',
       heroSub: 'Take or upload a field photo to spot likely weeds.',
@@ -47,6 +57,8 @@
       heroPoint3: 'English & Kannada',
       mockLabel: 'Photo scan',
       heroFieldAlt: 'Isometric 3D farm soil with rows of broad dark green crops and spiky yellow-green weeds; green Crop 92% and red Weed 86% detection boxes.',
+      heroSampleAlt1: 'Sample field photo showing crop plants growing among weeds.',
+      heroSampleAlt2: 'Sample close-up field photo of green crop leaves and weeds.',
       weedsFound: 'Weeds found',
       cropsFound: 'Crops found',
       safetyBanner: 'This tool helps you spot weeds in a photo. It can make mistakes. <strong>Always check your field yourself before taking any action.</strong> No herbicide or chemical advice is given.',
@@ -223,6 +235,15 @@
       navContact: 'ಸಂಪರ್ಕ',
       navMenu: 'ಮೆನು ತೆರೆಯಿರಿ',
       langToggleLabel: 'ಭಾಷೆ ಬದಲಾಯಿಸಿ',
+      themeToDark: 'ಕತ್ತಲೆ ಮೋಡ್‍ಗೆ ಬದಲಾಯಿಸಿ',
+      themeToLight: 'ಬೆಳಕಿನ ಮೋಡ್‍ಗೆ ಬದಲಾಯಿಸಿ',
+      heroSliderLabel: 'ಹೊಲದ ಫೋಟೋ ಉದಾಹರಣೆಗಳು',
+      heroPrev: 'ಹಿಂದಿನ ಚಿತ್ರ',
+      heroNext: 'ಮುಂದಿನ ಚಿತ್ರ',
+      heroDotsLabel: 'ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ',
+      heroSlide1: 'ಚಿತ್ರ 1 / 3: 3D ಹೊಲದ ಚಿತ್ರ',
+      heroSlide2: 'ಚಿತ್ರ 2 / 3: ಹೊಲದ ಮಾದರಿ ಫೋಟೋ',
+      heroSlide3: 'ಚಿತ್ರ 3 / 3: ಹೊಲದ ಮಾದರಿ ಫೋಟೋ',
       heroEyebrow: 'ರೈತರಿಗೆ ಸಾಧನದಲ್ಲೇ AI',
       heroTitle: 'ಸ್ಮಾರ್ಟ್ AI ಕಳೆ ಪತ್ತೆಕಾರಕ',
       heroSub: 'ಹೊಲದ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಅಪ್‍ಲೋಡ್ ಮಾಡಿ; ಕಳೆಗಳನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
@@ -233,6 +254,8 @@
       heroPoint3: 'ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ',
       mockLabel: 'ಫೋಟೋ ಪರಿಶೀಲನೆ',
       heroFieldAlt: 'ಅಗಲವಾದ ಗಾಢ ಹಸಿರು ಎಲೆಯ ಬೆಳೆಗಳ ಸಾಲುಗಳು ಮತ್ತು ಮುಳ್ಳಿನ ಹಳದಿ-ಹಸಿರು ಕಳೆಗಳಿರುವ 3D ಹೊಲದ ಚಿತ್ರ; ಹಸಿರು "Crop 92%" ಮತ್ತು ಕೆಂಪು "Weed 86%" ಪತ್ತೆ ಪೆಟ್ಟಿಗೆಗಳು.',
+      heroSampleAlt1: 'ಕಳೆಗಳ ನಡುವೆ ಬೆಳೆಯುತ್ತಿರುವ ಬೆಳೆ ಸಸ್ಯಗಳ ಹೊಲದ ಮಾದರಿ ಫೋಟೋ.',
+      heroSampleAlt2: 'ಹಸಿರು ಬೆಳೆ ಎಲೆಗಳು ಮತ್ತು ಕಳೆಗಳ ಹತ್ತಿರದ ಹೊಲದ ಮಾದರಿ ಫೋಟೋ.',
       weedsFound: 'ಕಂಡುಬಂದ ಕಳೆಗಳು',
       cropsFound: 'ಕಂಡುಬಂದ ಬೆಳೆಗಳು',
       safetyBanner: 'ಈ ಸಾಧನವು ಫೋಟೋದಲ್ಲಿ ಕಳೆಗಳನ್ನು ಗುರುತಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ತಪ್ಪು ಮಾಡಬಹುದು. <strong>ಯಾವುದೇ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ನಿಮ್ಮ ಹೊಲವನ್ನು ನೀವೇ ಪರಿಶೀಲಿಸಿ.</strong> ಯಾವುದೇ ಗೊಬ್ಬರ/ರಾಸಾಯನಿಕ ಸಲಹೆ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
@@ -464,6 +487,12 @@
   const mapCols = $('mapCols');
   const langToggle = $('langToggle');
   const langLabel = $('langLabel');
+  const themeToggle = $('themeToggle');
+  const heroSlider = $('heroSlider');
+  const sliderPrev = $('sliderPrev');
+  const sliderNext = $('sliderNext');
+  const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+  const mockStats = $('mockStats');
   const geoMapEl = $('geoMap');
   const btnStartLocation = $('btnStartLocation');
   const btnStopLocation = $('btnStopLocation');
@@ -1862,6 +1891,100 @@
     else setModelStatus('loading', t('modelLoading'));
   }
 
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, remember) {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'dark' ? '#101713' : '#1f6a3a';
+    if (remember) {
+      try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch (e) {}
+    }
+    if (themeToggle) themeToggle.setAttribute('data-i18n-aria', theme === 'dark' ? 'themeToLight' : 'themeToDark');
+    applyI18n();
+  }
+
+  function initTheme() {
+    applyTheme(currentTheme(), false);
+    const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', (e) => {
+        try { if (localStorage.getItem(STORAGE_KEYS.theme)) return; } catch (err) {}
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      });
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+  }
+
+  function initHeroSlider() {
+    if (!heroSlider) return;
+    const slideWidth = () => Math.max(1, Math.round(heroSlider.clientWidth));
+    const lastIndex = Math.max(0, heroSlider.querySelectorAll('.hero-slide').length - 1);
+    let active = 0;
+
+    function updateActive() {
+      const i = Math.min(lastIndex, Math.max(0, Math.round(heroSlider.scrollLeft / slideWidth())));
+      active = i;
+      heroDots.forEach((dot, idx) => dot.setAttribute('aria-current', idx === i ? 'true' : 'false'));
+      if (sliderPrev) sliderPrev.disabled = i === 0;
+      if (sliderNext) sliderNext.disabled = i === lastIndex;
+      if (mockStats) mockStats.hidden = i !== 0;
+    }
+
+    function goTo(i) {
+      const target = Math.min(lastIndex, Math.max(0, i));
+      heroSlider.scrollTo({ left: target * slideWidth(), behavior: 'smooth' });
+    }
+
+    let ticking = false;
+    heroSlider.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { ticking = false; updateActive(); });
+    }, { passive: true });
+    window.addEventListener('resize', () => { heroSlider.scrollLeft = active * slideWidth(); updateActive(); });
+    if (sliderPrev) sliderPrev.addEventListener('click', () => goTo(active - 1));
+    if (sliderNext) sliderNext.addEventListener('click', () => goTo(active + 1));
+    heroDots.forEach((dot, idx) => dot.addEventListener('click', () => goTo(idx)));
+    heroSlider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+    });
+
+    let startX = 0;
+    let startScroll = 0;
+    let dragging = false;
+    heroSlider.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      startScroll = heroSlider.scrollLeft;
+      heroSlider.classList.add('dragging');
+      heroSlider.setPointerCapture(e.pointerId);
+    });
+    heroSlider.addEventListener('pointermove', (e) => {
+      if (dragging) heroSlider.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      heroSlider.classList.remove('dragging');
+      goTo(Math.round(heroSlider.scrollLeft / slideWidth()));
+      if (e && heroSlider.hasPointerCapture && heroSlider.hasPointerCapture(e.pointerId)) {
+        heroSlider.releasePointerCapture(e.pointerId);
+      }
+    }
+    heroSlider.addEventListener('pointerup', endDrag);
+    heroSlider.addEventListener('pointercancel', endDrag);
+    updateActive();
+  }
+
   // -------------------- Wire up --------------------
   function bindEvents() {
     btnCamera.addEventListener('click', openCamera);
@@ -1924,7 +2047,9 @@
   }
 
   async function init() {
+    initTheme();
     applyI18n();
+    initHeroSlider();
     syncConfUi();
     bindEvents();
     initAdviceUi();
